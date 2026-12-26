@@ -24,10 +24,10 @@ case "$1 $2 $*" in
 esac
 """
 GPG = """#!/bin/sh
+cat > /dev/null  # all of it, as gpg does: git takes a pipe closed early for a failure
 case "$*" in
 *--verify*) printf '\\n[GNUPG:] GOODSIG 0 t\\n'; exit 0 ;;
 esac
-cat > /dev/null
 echo "[GNUPG:] SIG_CREATED " >&2
 printf -- '-----BEGIN PGP SIGNATURE-----\\nx\\n-----END PGP SIGNATURE-----\\n'
 """
