@@ -11,6 +11,7 @@ Notable changes by version, newest first. See the
 - CI: the weekly OSPS audit pins every part of Darnit; the newer ones leave 26 controls unjudged
 - CI: the release recording plays the session of the README's animation, scene by scene
 - Docs: the OpenSSF documents and the threat model live in docs/OpenSSF; the old paths link to them
+- Docs: the SonarQube review covers the 35 findings of the f366b0d scan and how to accept them
 - Feature: scheduler names accept a hyphen for the underscore: `-b slurm-json` is `slurm_json`
 - Refactor: the job array demo `demo_arrays` is now `demo_slurm_arrays`; the README GIF shows it
 - Release: the release workflow writes the draft's title and notes, which a rerun leaves alone

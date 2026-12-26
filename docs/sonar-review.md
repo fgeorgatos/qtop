@@ -199,3 +199,41 @@ raised again under the new paths.
 
 As before, these need marking "Safe" or "Accepted" in that SonarCloud project
 with a link to this section.
+
+## Second review 2026-12-26 (scan of f366b0d)
+
+All 35 open findings on security and reliability rated medium or higher: three
+changed, 32 to accept. For accepting, this list replaces the one above;
+functions are named because their lines move.
+
+### Changed (3)
+
+| Scanned file and lines | Change |
+| --- | --- |
+| `qtop_py/plugins/flux.py:39` (S8786) | The entry is split at its commas first, and each part must match as a whole. 4000 letters took 84 ms and now take 0.05 ms; the verdicts are the same on 400000 random strings. |
+| `tools/validate_pbs_samples.py:38` (S8786) | `\d[\d\[\]-]*[.\w-]*\S*` became `\d\S*`, which matches the same text. |
+| `cicd-tests/live/slurm.sh:13` (S7688) | `[[` instead of `[`. |
+
+### To accept (32)
+
+| Rule | Where | Reason |
+| --- | --- | --- |
+| S8707 (20) | `core_inputs.py` `open_input`; `core_safety.py` `snapshot_archive`; `runtime.py` `init_dirs`; `schedulers/collector.py` `_collect_frame`; `trace_archive.py` `_open_archive_file`, `_open_private_workspace`, `_extract_selected`; `audit.py` `load_sample`, `_sacct_section`; `metrics.py` `write_textfile`, `main` | qtop opens the input or output that its caller names, with the caller's own rights; the sections above say how each is contained. |
+| | `tools/gen_rack_trace.py` `write_text`, `main`; `tools/private_output.py` `private_output_dir`, `write_private_file`; `tools/release_cast.py` `main` (2); `tools/replay_soak.py` `capture_sample`; `tools/validate_trace_export.py` `decode_trace_payload`, `validate_fullview_summary` | Developer tools: the caller names the input or the output directory. |
+| S8705 (5) | `tools/live_check.py` `observed`; `tools/replay_soak.py` `capture_sample` | Argument lists without a shell; the values only name a scheduler or a sample path for qtop itself. |
+| | `tools/repo_sanity.py` `run_git`; `tools/state_compat.py` `compare` | A value starting with `-` is refused: by `check_diff`, and by the `--` before it. |
+| | `cicd/cd/release_audit.py` `git` | `--package` only reaches git behind a tag's name and a colon, so it cannot be an option. |
+| S8786 (2) | `plugins/pbs.py` `jobs` masking; `plugins/slurm.py` `_allocation_job_id` | Linear: a lookbehind lets a match start only at the beginning of a run. Under 0.1 ms on 4000 characters. |
+| S5443 (2) | `fileutils.py:203`; `windows.py:53` | The `/dev/shm` fallback parent, reviewed on 2026-11-25; `/tmp/` is only recognized there, never opened. |
+| S2612 (2) | `metrics.py:157`; `cicd-tests/live/torque.sh:16` | Mode 0644 lets node_exporter read the textfile; mode 1777 is Torque's own for its spool, inside a test container. |
+| S2259 (1) | `cicd/cd/release_audit.py:84` | Not reachable: `parser.error` on the line before ends the program when the value is `None`. |
+
+### How to accept them
+
+After the scan of the merge commit, someone with the "Administer Issues"
+permission on the SonarCloud project:
+
+1. opens its open issues, filtered by one rule of the table at a time;
+2. checks that each file and function is in the table, and leaves any other open;
+3. uses "Bulk Change" to set them to "Accepted", or "False Positive" for S8786 and S2259, with the comment
+   `Reviewed 2026-12-26: https://github.com/qtop/qtop/blob/develop/docs/sonar-review.md`.
