@@ -93,7 +93,7 @@ parameters, PEP 585/604 annotations, `subprocess.run(capture_output=...)` or `as
 and note that ruff's `py37` target cannot catch 3.6 regressions, so `make compat-py36` is authoritative.
 
 1.3 Changes SHOULD follow established project patterns and the OpenSSF Secure Coding Guide for Python
-as mapped in `docs/secure-coding-pyscg.md`; the runtime path MUST stay standard-library only
+as mapped in `docs/OpenSSF/secure-coding-pyscg.md`; the runtime path MUST stay standard-library only
 (`ujson` is an optional accelerator with a stdlib fallback), and new runtime
 dependencies MUST have clear justification and maintainer approval.
 
@@ -129,7 +129,7 @@ interfaces change. Cosmetic comments, redundant docstrings and trivial-only PRs 
 demonstrable value SHOULD NOT be added.
 Public modules, classes and functions MUST carry a one-line Google-style docstring (ruff `D`);
 the type hints carry the types, so `Args:`/`Raises:` SHOULD appear only where behaviour needs it.
-Top progress checklists in `ROADMAP.md` and `docs/secure-coding-pyscg.md`
+Top progress checklists in `ROADMAP.md` and `docs/OpenSSF/secure-coding-pyscg.md`
 MUST stay accurate: check implemented work and leave remaining work or release evidence open.
 `[CI]` MUST be used only when a configured CI gate fails on the stated check; identify its
 target or evidence and scope. Optional/report-only tooling and external service

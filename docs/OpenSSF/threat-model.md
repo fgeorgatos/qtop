@@ -2,9 +2,9 @@
 
 What qtop protects, where untrusted data enters, what stops each threat and what is left.
 The controls themselves are described, with their tests, in
-[secure-coding-pyscg.md](secure-coding-pyscg.md), [mcp.md](mcp.md#privacy-and-security) and
+[secure-coding-pyscg.md](secure-coding-pyscg.md), [mcp.md](../mcp.md#privacy-and-security) and
 [supply-chain-sbom.md](supply-chain-sbom.md); this page only connects them. Revisit it with
-the security review before a release ([SECURITY.md](../SECURITY.md#security-review-before-a-release))
+the security review before a release ([SECURITY.md](../../SECURITY.md#security-review-before-a-release))
 whenever a change adds an input, an output or a way to run code.
 
 ## What qtop is

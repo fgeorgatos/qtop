@@ -461,7 +461,7 @@ Nothing but protocol messages ever goes to stdout.
 
 - An HTTP server would need a port, authentication, TLS and a service to run. Each of those
   is a new attack surface (PySCG-0040 and PySCG-0055 in
-  [secure-coding-pyscg.md](secure-coding-pyscg.md)).
+  [secure-coding-pyscg.md](OpenSSF/secure-coding-pyscg.md)).
 - With stdio, the assistant owns the process, and it disappears with the session.
 - Remote access works through SSH, which every HPC site already runs and secures.
 

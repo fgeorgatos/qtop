@@ -1,7 +1,7 @@
 # Security Insights v2.2.0; administrators are the maintainers of MAINTAINERS.md: change both together.
 header:
   schema-version: 2.2.0
-  last-updated: '2026-12-23'
+  last-updated: '2026-12-26'
   last-reviewed: '2026-12-23'
   url: https://raw.githubusercontent.com/qtop/qtop/develop/security-insights.yml
   comment: >-
@@ -64,7 +64,7 @@ repository:
       self:
         name: Source security review and remaining gaps
         date: '2026-10-30'
-        evidence: https://github.com/qtop/qtop/blob/develop/docs/secure-coding-pyscg.md
+        evidence: https://github.com/qtop/qtop/blob/develop/docs/OpenSSF/secure-coding-pyscg.md
         comment: >-
           Documents implemented controls, regression coverage and remaining work.
           Historical scan results are identified as historical. This is not a

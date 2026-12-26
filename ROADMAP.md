@@ -97,7 +97,7 @@ or a release is prepared.
   - [x] [CI] Reproduce normalized state and rendering from support snapshots in `tests/test_sample.py`.
   - [x] [CI] Check anonymized snapshot job/node/queue links and configuration masking in `tests/test_sample.py`.
   - [x] [CI] Test snapshot archive creation/loading, invalid payloads and disabled imported lookup commands in `tests/test_sample.py`.
-  - [x] Document masking scope and limitations in [the user guide](docs/documentation.md) and [security guide](docs/secure-coding-pyscg.md).
+  - [x] Document masking scope and limitations in [the user guide](docs/documentation.md) and [security guide](docs/OpenSSF/secure-coding-pyscg.md).
   - [x] `-A` is no longer experimental and needs no `-e` since 0.9.20261111
     ([#548](https://github.com/qtop/qtop/issues/548)).
 
@@ -201,19 +201,19 @@ or a release is prepared.
 Open items here are proposals, not 1.0 release requirements.
 
 - [x] Add repository-scoped [Security Insights](security-insights.yml) and
-  [OpenSSF preparation/evidence guidance](docs/openssf-readiness.md).
+  [OpenSSF preparation/evidence guidance](docs/OpenSSF/openssf-readiness.md).
 - [ ] Complete Best Practices/OSPS assessments and verify external repository
   settings against their evidence requirements.
   - [x] Publish the Best Practices project 16179 reference and dynamic badge in
-    README; [readiness guidance](docs/openssf-readiness.md) separates
+    README; [readiness guidance](docs/OpenSSF/openssf-readiness.md) separates
     registration from assessment completion.
 - [x] Add release SBOMs/provenance and evaluate Darnit, Minder or Gemara consumers
   when their evidence and permission requirements are defined.
   - [x] Generate, attest and attach release SBOMs and build provenance in
-    `release-draft.yml`; see [supply-chain plan](docs/supply-chain-sbom.md).
+    `release-draft.yml`; see [supply-chain plan](docs/OpenSSF/supply-chain-sbom.md).
   - [x] Evaluate Darnit, Minder or Gemara consumers: Darnit runs report-only
     (`make ci-osps-audit`); Privateer/Gemara and Minder are deferred with reasons in
-    [OpenSSF readiness](docs/openssf-readiness.md#future-integrations).
+    [OpenSSF readiness](docs/OpenSSF/openssf-readiness.md#future-integrations).
 
 - [ ] Add HTCondor support.
   - [x] Synthetic JSON ClassAd traces in `tests/plugins/htcondor_samples/basic`.
@@ -366,7 +366,7 @@ chosen release revision.
 Bandit, standalone pip-audit/gitleaks/detect-secrets gates, DAST, container
 scanning and GitLab Advanced SAST are not implemented as active gates in
 the current pipeline. Historical local scanner baselines are documented
-in [the security assessment](docs/secure-coding-pyscg.md).
+in [the security assessment](docs/OpenSSF/secure-coding-pyscg.md).
 
 See [CHANGELOG.md](CHANGELOG.md) for historical changes and released versions.
 

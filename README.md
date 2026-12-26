@@ -176,7 +176,7 @@ gates, including coverage, type checks and both parser fuzzers. See
 - [Code of conduct](CODE_OF_CONDUCT.md)
 - [Security policy](SECURITY.md)
 - [Getting help](SUPPORT.md)
-- [OpenSSF metadata, badge and baseline audit](docs/openssf-readiness.md)
+- [OpenSSF metadata, badge and baseline audit](docs/OpenSSF/openssf-readiness.md)
 - [Issue tracker](https://github.com/qtop/qtop/issues)
 
 Bug reports with captured scheduler samples are especially valuable. New scheduler plugins, sample fixtures, documentation improvements and portability fixes are welcome.

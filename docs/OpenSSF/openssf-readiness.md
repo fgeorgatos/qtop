@@ -5,14 +5,14 @@ reusable across assessment tools; keep integrations outside qtop's runtime.
 
 ## Progress checklist
 
-- [x] Add repository-scoped [Security Insights](../security-insights.yml)
+- [x] Add repository-scoped [Security Insights](../../security-insights.yml)
   using the released v2.2.0 schema and source-backed policy/evidence links.
 - [x] Register qtop as [Best Practices project 16179](https://www.bestpractices.dev/projects/16179)
   and publish its dynamic README badge alongside Scorecard.
 - [x] [CI] Maintain test, coverage, fixture, type and fuzz gates through the
-  [shared contract](ci-structure.md#the-makefile-contract).
+  [shared contract](../ci-structure.md#the-makefile-contract).
 - [x] Add the project-level Security Insights section, which names the maintainers of
-  [MAINTAINERS.md](../MAINTAINERS.md) as administrators (2026-12-23).
+  [MAINTAINERS.md](../../MAINTAINERS.md) as administrators (2026-12-23).
 - [ ] Add pinned schema validation to the shared CI contract if this metadata
   becomes a required gate. Local validation is not marked `[CI]`.
 - [ ] Complete the Best Practices assessment and review every answer against
@@ -34,10 +34,11 @@ reusable across assessment tools; keep integrations outside qtop's runtime.
 
 The [specification](https://security-insights.openssf.org/) discovers lowercase
 `security-insights.yml` or `.yaml` at the root or forge directory. Use one
-canonical file. Update its review dates and evidence when practices change.
-It names the administrators listed in [MAINTAINERS.md](../MAINTAINERS.md); change
+canonical file: it stays at the root, and this folder links to it, because GitHub's raw
+download of a symlink returns the path it points to, not the file. Update its review dates and evidence when practices change.
+It names the administrators listed in [MAINTAINERS.md](../../MAINTAINERS.md); change
 both together. Its rejection of
-automated change requests follows [CONTRIBUTING.md](../CONTRIBUTING.md);
+automated change requests follows [CONTRIBUTING.md](../../CONTRIBUTING.md);
 human-reviewed AI-assisted contributions remain allowed.
 
 Validate with [CUE](https://cuelang.org/docs/install/) and the
@@ -68,11 +69,11 @@ Use these starting points when completing the
 
 | Evidence area | Repository evidence |
 |---|---|
-| Purpose, install and usage | [README](../README.md), [Quickstart](quickstart.md), [user guide](documentation.md) |
-| License and contribution process | [LICENSE](../LICENSE), [CONTRIBUTING](../CONTRIBUTING.md), [Code of Conduct](../CODE_OF_CONDUCT.md) |
-| Vulnerability reporting | [SECURITY.md](../SECURITY.md); confirm the private reporting channel works |
-| Automated quality/security checks | [CI contract](ci-structure.md), [security review](secure-coding-pyscg.md); retain revision-specific run evidence |
-| Release and supply-chain gaps | [Roadmap](../ROADMAP.md), [supply-chain plan](supply-chain-sbom.md) |
+| Purpose, install and usage | [README](../../README.md), [Quickstart](../quickstart.md), [user guide](../documentation.md) |
+| License and contribution process | [LICENSE](../../LICENSE), [CONTRIBUTING](../../CONTRIBUTING.md), [Code of Conduct](../../CODE_OF_CONDUCT.md) |
+| Vulnerability reporting | [SECURITY.md](../../SECURITY.md); confirm the private reporting channel works |
+| Automated quality/security checks | [CI contract](../ci-structure.md), [security review](secure-coding-pyscg.md); retain revision-specific run evidence |
+| Release and supply-chain gaps | [Roadmap](../../ROADMAP.md), [supply-chain plan](supply-chain-sbom.md) |
 
 The README badge points to the registered project:
 

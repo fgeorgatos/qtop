@@ -87,7 +87,7 @@ ID in `osv-scanner.toml` is that statement, reviewed like any other change.
 Every pull request, including the release one, passes CodeQL, zizmor's workflow
 audit and the `dependency-audit` step before it merges. Before publishing, a
 maintainer also reviews open code-scanning alerts, and the
-[threat model](docs/threat-model.md) when a change adds an input, an output or a
+[threat model](docs/OpenSSF/threat-model.md) when a change adds an input, an output or a
 way to run code.
 
 ## Verifying a release
@@ -101,4 +101,4 @@ gh attestation verify qtop-<version>-py3-none-any.whl --repo qtop/qtop \
   --deny-self-hosted-runners --source-ref refs/tags/v<version>
 ```
 
-[supply-chain-sbom.md](docs/supply-chain-sbom.md) explains what each check covers.
+[supply-chain-sbom.md](docs/OpenSSF/supply-chain-sbom.md) explains what each check covers.

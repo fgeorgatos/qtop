@@ -37,7 +37,7 @@ own validation logic in YAML.
 The weekly `CI: OSPS baseline` workflow is GitHub-only because its OSPS
 Baseline controls read GitHub repository settings; it calls the shared
 `make ci-osps-audit` target and is report-only (see
-[OpenSSF readiness](openssf-readiness.md#osps-baseline-audit)).
+[OpenSSF readiness](OpenSSF/openssf-readiness.md#osps-baseline-audit)).
 Codacy analyses `qtop_py/` and the CI configuration; `.codacy.yml` excludes
 `tests/`, `tools/` and `cicd/cd/`, harnesses that run subprocesses and use fixture paths by
 design and are covered by ruff, CodeQL and the gates above. Runtime findings left
@@ -88,7 +88,7 @@ and the release's Python (3.12.3; another zlib may compress differently). The sd
 not covered: setuptools stamps its members with the checkout's file times.
 Then `make cd-sbom cd-sbom-build` writes CycloneDX SBOMs of the installed wheel and of
 the build environment to `artifacts/sbom/`, kept as build artifacts; see
-[supply-chain-sbom.md](supply-chain-sbom.md).
+[supply-chain-sbom.md](OpenSSF/supply-chain-sbom.md).
 
 The GitHub release workflow already calls `make ci-github-build`, so validation must
 pass before its artifact upload and downstream PyPI publishing job. GitLab's build
@@ -175,7 +175,7 @@ may do:
 - `check` (read-only) verifies the new attestations as a consumer would.
 
 Consumers verify `attest.yml` as the signer (`ATTEST_SIGNER`), so no step of its caller can produce a
-valid attestation; [SLSA Build L3](supply-chain-sbom.md#slsa-build-level-3) lists what this covers.
+valid attestation; [SLSA Build L3](OpenSSF/supply-chain-sbom.md#slsa-build-level-3) lists what this covers.
 `notes` (read-only) writes the title and the release notes from the tagged CHANGELOG and the merged pull
 request. `release-assets`, the only job that can edit a release, runs no project code: it creates the
 draft with them, unless there is one, and attaches the distributions, SBOMs, signature bundles and
