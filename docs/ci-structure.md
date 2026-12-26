@@ -176,8 +176,10 @@ may do:
 
 Consumers verify `attest.yml` as the signer (`ATTEST_SIGNER`), so no step of its caller can produce a
 valid attestation; [SLSA Build L3](supply-chain-sbom.md#slsa-build-level-3) lists what this covers.
-`release-assets` then attaches the distributions, SBOMs, signature bundles and recording to the draft
-release, creating it if needed. Published releases are immutable, so publish the draft only once it
+`notes` (read-only) writes the title and the release notes from the tagged CHANGELOG and the merged pull
+request. `release-assets`, the only job that can edit a release, runs no project code: it creates the
+draft with them, unless there is one, and attaches the distributions, SBOMs, signature bundles and
+recording. Published releases are immutable, so publish the draft only once it
 lists those files: `release.yml` then downloads the distributions, verifies their attestations
 against the tag and uploads them to PyPI, building nothing. A broken or hostile tool can therefore
 fail a release, but cannot change or sign what ships; the SBOM it writes is still signed as written,
@@ -253,10 +255,18 @@ This gate is temporary until the 1.0 namespace change. After publishing, the
 `verify-published` job installs the release from PyPI and runs the README's job array demo
 (`-b demo_arrays`), once with `-c OFF` and once with `-c ON`.
 
-After the release pull request merges, the maintainer runs `make cd-release-sign` in a terminal: it
-reads the version from qtop/qtop's `develop`, signs `v<version>` there with the GPG key listed on
-their GitHub account, verifies it and pushes nothing. `CHECK=1` only shows what it would sign;
-`COMMIT=<sha>` picks an earlier commit of `develop`. Check a tag with `git tag -v`. Tags up to v0.9.20261215 are unsigned. `make cd-release-audit` reports CHANGELOG sections without a
+After the release pull request merges, the maintainer runs two commands in a terminal, logged in with `gh`:
+
+1. `make cd-release` reads the version from qtop/qtop's `develop` and refuses unless every CI run of
+   that push has passed. It signs `v<version>` there with the GPG key listed on their GitHub account,
+   verifies it and pushes it, which starts `release-draft.yml`. `CHECK=1` only shows what it would
+   sign; `COMMIT=<sha>` picks an earlier commit of `develop`. `make cd-release-sign` signs without pushing.
+2. `make cd-release-finish`, once that run ends, shows the draft and asks before it publishes it. It
+   then waits for `release.yml` and moves `main` to the release; if publishing fails, `main` stays.
+   Publishing on the website first is fine, and so is running it again: finished steps are skipped.
+
+No workflow moves `main`: its token cannot pass the branch's protection, and its push would start no CI.
+Check a tag with `git tag -v`. Tags up to v0.9.20261215 are unsigned. `make cd-release-audit` reports CHANGELOG sections without a
 tag, bare or lightweight tags and tags whose `__version__` differs, from local tags
 (`git fetch --tags` first). It is non-blocking for now: `--strict` (via
 `RELEASE_AUDIT_ARGS`) exits 1 on findings, and it is not part of `pre-pr` or CI.
