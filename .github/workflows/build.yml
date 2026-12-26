@@ -84,7 +84,7 @@ jobs:
   # BASELINE (cicd/ci/baseline): AlmaLinux 8 with make, findutils and python36; one tag@digest on both forges (make ci-baseline-pin).
   almalinux-python36:
     runs-on: ubuntu-24.04
-    container: ghcr.io/qtop/qtop-baseline:20261224-2350@sha256:dd5ab2fcd741014068e7d40e1a4ee4e15264fb5f2d008e7ab48ab0ee463b768f
+    container: ghcr.io/qtop/qtop-baseline:20261226-2024@sha256:055bc44f5a037c1a61c23d1e54318eb08bd00b39ad67870201e7badcca5e4d77
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -199,7 +199,7 @@ jobs:
   almalinux-python36-install:
     needs: build
     runs-on: ubuntu-24.04
-    container: ghcr.io/qtop/qtop-baseline:20261224-2350@sha256:dd5ab2fcd741014068e7d40e1a4ee4e15264fb5f2d008e7ab48ab0ee463b768f
+    container: ghcr.io/qtop/qtop-baseline:20261226-2024@sha256:055bc44f5a037c1a61c23d1e54318eb08bd00b39ad67870201e7badcca5e4d77
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1

@@ -5,6 +5,7 @@ Notable changes by version, newest first. See the
 
 ## 0.9.20261220
 
+- CI: baseline image `20261226-2024` replaces `20261224-2350`: same packages, user renamed to `ci`
 - CI: the coverage job runs on Python 3.15.3
 - CI: the weekly OSPS audit pins every part of Darnit; the newer ones leave 26 controls unjudged
 - CI: the release recording plays the session of the README's animation, scene by scene
