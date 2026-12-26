@@ -1,1 +1,71 @@
-../../security-insights.yml
+# Security Insights v2.2.0; administrators are the maintainers of MAINTAINERS.md: change both together.
+header:
+  schema-version: 2.2.0
+  last-updated: '2026-12-26'
+  last-reviewed: '2026-12-23'
+  url: https://raw.githubusercontent.com/qtop/qtop/develop/docs/OpenSSF/security-insights.yml
+  comment: >-
+    Source-backed project and repository metadata, not a certification or
+    external audit.
+
+project:
+  name: qtop
+  homepage: https://github.com/qtop/qtop
+  roadmap: https://github.com/qtop/qtop/blob/develop/ROADMAP.md
+  administrators:
+    - name: Fotis Georgatos
+      primary: true
+      social: https://github.com/fgeorgatos
+    - name: Evangelos Papadopoulos
+      primary: false
+      social: https://github.com/evanspap
+    - name: Sotiris Fragkiskos
+      primary: false
+      social: https://github.com/sfranky
+  documentation:
+    detailed-guide: https://github.com/qtop/qtop/blob/develop/docs/documentation.md
+    quickstart-guide: https://github.com/qtop/qtop/blob/develop/docs/quickstart.md
+    design: https://github.com/qtop/qtop/blob/develop/docs/architecture.md
+    code-of-conduct: https://github.com/qtop/qtop/blob/develop/CODE_OF_CONDUCT.md
+    release-process: https://github.com/qtop/qtop/blob/develop/docs/ci-structure.md#release-preparation
+    support-policy: https://github.com/qtop/qtop/blob/develop/SECURITY.md#supported-versions
+    signature-verification: https://github.com/qtop/qtop/blob/develop/SECURITY.md#verifying-a-release
+  repositories:
+    - name: qtop
+      comment: The qtop program, its documentation and its release workflow.
+      url: https://github.com/qtop/qtop
+    - name: qtop-artifacts
+      comment: Test artifacts kept out of the main repository; not part of a release.
+      url: https://github.com/qtop/qtop-artifacts
+  vulnerability-reporting:
+    reports-accepted: true
+    bug-bounty-available: false
+    policy: https://github.com/qtop/qtop/blob/develop/SECURITY.md
+
+repository:
+  url: https://github.com/qtop/qtop
+  status: active
+  accepts-change-request: true
+  accepts-automated-change-request: false
+  core-team:
+    - name: qtop maintainers
+      primary: true
+      social: https://github.com/qtop
+  license:
+    url: https://github.com/qtop/qtop/blob/develop/LICENSE
+    expression: MIT
+  documentation:
+    contributing-guide: https://github.com/qtop/qtop/blob/develop/CONTRIBUTING.md
+    review-policy: https://github.com/qtop/qtop/blob/develop/CONTRIBUTING.md
+    security-policy: https://github.com/qtop/qtop/blob/develop/SECURITY.md
+    dependency-management-policy: https://github.com/qtop/qtop/blob/develop/AGENTS.md
+  security:
+    assessments:
+      self:
+        name: Source security review and remaining gaps
+        date: '2026-10-30'
+        evidence: https://github.com/qtop/qtop/blob/develop/docs/OpenSSF/secure-coding-pyscg.md
+        comment: >-
+          Documents implemented controls, regression coverage and remaining work.
+          Historical scan results are identified as historical. This is not a
+          complete OSPS Baseline assessment or an independent security audit.

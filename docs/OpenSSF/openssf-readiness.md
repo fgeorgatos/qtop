@@ -5,7 +5,7 @@ reusable across assessment tools; keep integrations outside qtop's runtime.
 
 ## Progress checklist
 
-- [x] Add repository-scoped [Security Insights](../../security-insights.yml)
+- [x] Add repository-scoped [Security Insights](security-insights.yml)
   using the released v2.2.0 schema and source-backed policy/evidence links.
 - [x] Register qtop as [Best Practices project 16179](https://www.bestpractices.dev/projects/16179)
   and publish its dynamic README badge alongside Scorecard.
@@ -34,8 +34,10 @@ reusable across assessment tools; keep integrations outside qtop's runtime.
 
 The [specification](https://security-insights.openssf.org/) discovers lowercase
 `security-insights.yml` or `.yaml` at the root or forge directory. Use one
-canonical file: it stays at the root, and this folder links to it, because GitHub's raw
-download of a symlink returns the path it points to, not the file. Update its review dates and evidence when practices change.
+canonical file: it is in this folder, and the root links to it. The OpenSSF library and
+scanner read it through GitHub's API, which follows the link; a raw download of the link
+returns only its path, so the file's own `url` names this folder. Update its review dates
+and evidence when practices change.
 It names the administrators listed in [MAINTAINERS.md](../../MAINTAINERS.md); change
 both together. Its rejection of
 automated change requests follows [CONTRIBUTING.md](../../CONTRIBUTING.md);
@@ -48,7 +50,7 @@ Validate with [CUE](https://cuelang.org/docs/install/) and the
 qtop_si_schema_dir=$(mktemp -d)
 curl -fsSL https://raw.githubusercontent.com/ossf/security-insights/v2.2.0/spec/schema.cue \
   -o "$qtop_si_schema_dir/schema.cue"
-cue vet -d '#SecurityInsights' "$qtop_si_schema_dir/schema.cue" security-insights.yml
+cue vet -d '#SecurityInsights' "$qtop_si_schema_dir/schema.cue" docs/OpenSSF/security-insights.yml
 ```
 
 Run from the repository root. Successful validation prints nothing. CUE is an

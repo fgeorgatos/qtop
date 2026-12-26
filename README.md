@@ -6,7 +6,7 @@
 [![License: MIT](https://img.shields.io/github/license/qtop/qtop)](LICENSE)
 ![Python 3](https://img.shields.io/badge/python-3.x-blue.svg)
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/qtop/qtop/badge)](https://scorecard.dev/viewer/?uri=github.com/qtop/qtop)
-[![Security Insights metadata](https://img.shields.io/badge/Security_Insights-v2.2.0-blue)](security-insights.yml)
+[![Security Insights metadata](https://img.shields.io/badge/Security_Insights-v2.2.0-blue)](docs/OpenSSF/security-insights.yml)
 [![OpenSSF Best Practices](https://www.bestpractices.dev/projects/16179/badge)](https://www.bestpractices.dev/projects/16179)
 
 qtop is a scheduler-independent observability layer for HPC & AI clusters, with a fast terminal interface. It is a portable, dependency-light cluster observability and scheduler debugging tool for Slurm, PBS, SGE and OAR - and even more, via a generic mechanism of plugins.

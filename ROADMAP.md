@@ -200,7 +200,7 @@ or a release is prepared.
 
 Open items here are proposals, not 1.0 release requirements.
 
-- [x] Add repository-scoped [Security Insights](security-insights.yml) and
+- [x] Add repository-scoped [Security Insights](docs/OpenSSF/security-insights.yml) and
   [OpenSSF preparation/evidence guidance](docs/OpenSSF/openssf-readiness.md).
 - [ ] Complete Best Practices/OSPS assessments and verify external repository
   settings against their evidence requirements.
