@@ -1,6 +1,6 @@
 ## Copyright (c) 2026 qtop contributors
 ## SPDX-License-Identifier: MIT
-"""Two GPU job arrays on an NVL72 rack that show Slurm's squeue -r bug (SchedMD/slurm#253): qtop -b demo_arrays -G.
+"""Two GPU job arrays on an NVL72 rack that show Slurm's squeue -r bug (SchedMD/slurm#253): qtop -b demo_slurm_arrays -G.
 
 cmsprd and atlasprd each submit 11 one-GPU tasks, and each runs one task per tray. squeue -r leaves out the last
 waiting task of an evenly stepped array (more than 5 tasks spanning more than 10), so atlasprd, who steps by 3, is
@@ -60,11 +60,11 @@ class ArraysScene(RackState):
             self.cpu_owner.update({(tray, core): job for tray in trays for core in range(cores)})
 
 
-class DemoArraysBatchSystem(Demo72BatchSystem):
-    """Simulated GPU job arrays as squeue -r reports them (-b demo_arrays), no scheduler needed."""
+class DemoSlurmArraysBatchSystem(Demo72BatchSystem):
+    """Simulated GPU job arrays as squeue -r reports them (-b demo_slurm_arrays), no scheduler needed."""
 
     default_commands = {
-        "demo_arrays_file": "%(savepath)s/demo_arrays%(pid)s.txt, echo 'Job array demo here'",
+        "demo_slurm_arrays_file": "%(savepath)s/demo_slurm_arrays%(pid)s.txt, echo 'Job array demo here'",
     }
     signature_command = Demo72BatchSystem.signature_command  # restated: the registry reads a backend's own attributes
     state_abbreviations = Demo72BatchSystem.state_abbreviations
@@ -80,8 +80,8 @@ class DemoArraysBatchSystem(Demo72BatchSystem):
 
     @staticmethod
     def get_mnemonic() -> str:
-        """Return the scheduler name, demo_arrays."""
-        return "demo_arrays"
+        """Return the scheduler name, demo_slurm_arrays."""
+        return "demo_slurm_arrays"
 
     def simulate(self) -> RackState:
         """Return the current scene."""

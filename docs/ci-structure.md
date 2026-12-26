@@ -253,7 +253,7 @@ differs from `qtop_py.__version__` fails before building or reaching PyPI. A sec
 of the same date is `<version>.post1`: PyPI refuses other suffixes, such as `bis`.
 This gate is temporary until the 1.0 namespace change. After publishing, the
 `verify-published` job installs the release from PyPI and runs the README's job array demo
-(`-b demo_arrays`), once with `-c OFF` and once with `-c ON`.
+(`-b demo_slurm_arrays`), once with `-c OFF` and once with `-c ON`.
 
 After the release pull request merges, the maintainer runs two commands in a terminal, logged in with `gh`:
 
@@ -536,7 +536,7 @@ qtop-release-evidence artifact, and the release attaches it as
 
 The same `verify` job runs `make cd-release-cast`, and the release also attaches
 `qtop-<version>.cast`: an asciinema recording of that release playing the session of the README's
-animation, `qtop -b demo_arrays -Gw`. Play it with `asciinema play` in a window of at least 166x56; as the scenes never
+animation, `qtop -b demo_slurm_arrays -Gw`. Play it with `asciinema play` in a window of at least 166x56; as the scenes never
 change and the clock is stopped, a diff of two releases' recordings shows what changed in qtop's output. It is not
 signed or inventoried, and like the expected-states exports it can be collected in the
 `qtop-artifacts` repository later.

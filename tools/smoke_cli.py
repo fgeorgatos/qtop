@@ -29,7 +29,7 @@ def smoke_cases(directory):
         ("trace archive", ["-b", "slurm", "-s", str(archive)] + save, "", "node001|"),
         ("support archive", ["-b", "slurm", "-s", str(SAMPLE), "-L", "-A"] + save, "", frame),
         ("watch", ["-b", "demo", "-FGTw"] + save, "jq", "Thank you"),
-        ("job array demo", ["-b", "demo_arrays", "-G"] + save, "", frame),
+        ("job array demo", ["-b", "demo_slurm_arrays", "-G"] + save, "", frame),
         ("rack demo", ["-b", "demo72", "-G"] + save, "", frame),
     ]
     if os.name == "nt":  # elsewhere the default is the shared /tmp

@@ -6,7 +6,7 @@ import json
 import re
 
 from qtop_py import __version__
-from qtop_py.plugins.demo_arrays import PERIOD, SCENES
+from qtop_py.plugins.demo_slurm_arrays import PERIOD, SCENES
 from tools import release_cast
 
 

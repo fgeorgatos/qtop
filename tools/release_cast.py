@@ -3,7 +3,7 @@
 ## SPDX-License-Identifier: MIT
 """Write qtop-<version>.cast: the session of the README's demo GIF, as this checkout draws it (asciinema v2).
 
-qtop -b demo_arrays -Gw runs once per scene and quits after its first screen, so the recording takes a
+qtop -b demo_slurm_arrays -Gw runs once per scene and quits after its first screen, so the recording takes a
 moment to make and, its clock stopped, is the same on every run: a diff of two releases' recordings shows what changed.
 A new scene redraws only the lines that differ, and every line is its own event: asciinema on macOS
 drops what a large one writes past 1024 bytes. The release workflow attaches it to each release; like
@@ -22,12 +22,12 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 ROWS, COLUMNS = 56, 166  # the window of make dev-demo-gif, as are the command and its pause
-COMMAND = "./qtop -b demo_arrays -Gw"
+COMMAND = "./qtop -b demo_slurm_arrays -Gw"
 START_SECONDS = 1.5
 LINE_SECONDS = 0.02
 CLOCK = "2026-01-01 12:00:00"
 CLEAR = "\x1bc"  # what a screen of watch mode starts with
-SCENE = "import sys; from qtop_py import qtop; from qtop_py.plugins import demo_arrays as demo; demo.STARTED -= int(sys.argv.pop(1)) * demo.PERIOD; sys.exit(qtop.cli_main())"
+SCENE = "import sys; from qtop_py import qtop; from qtop_py.plugins import demo_slurm_arrays as demo; demo.STARTED -= int(sys.argv.pop(1)) * demo.PERIOD; sys.exit(qtop.cli_main())"
 
 
 def screen(scene, home):
@@ -45,7 +45,7 @@ def screen(scene, home):
 def render(version):
     """Return the asciicast v2 text of the whole session."""
     sys.path.insert(0, str(ROOT))
-    from qtop_py.plugins.demo_arrays import PERIOD, SCENES
+    from qtop_py.plugins.demo_slurm_arrays import PERIOD, SCENES
 
     events, drawn = [[0.0, "o", "$ %s\r\n" % COMMAND]], []
     with tempfile.TemporaryDirectory(prefix="qtop-cast-") as home:

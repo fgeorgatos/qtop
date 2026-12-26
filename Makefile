@@ -414,7 +414,7 @@ dev-replay-soak:: ## Watch and replay over and over for REPLAY_SOAK_SECONDS=600;
 # One real watch session, started by the one command it shows; taller than a frame, so that nothing scrolls.
 dev-demo-gif:: ## Re-record the README's demo GIF: the job array demo in watch mode (needs asciinema 3 and agg)
 	@mkdir -p artifacts/demo && \
-	printf '%s\n' 'printf "$$ ./qtop -b demo_arrays -Gw\n"; sleep 1.5; (sleep 20; printf q) | ./qtop -b demo_arrays -Gw' > artifacts/demo/session.sh && \
+	printf '%s\n' 'printf "$$ ./qtop -b demo_slurm_arrays -Gw\n"; sleep 1.5; (sleep 20; printf q) | ./qtop -b demo_slurm_arrays -Gw' > artifacts/demo/session.sh && \
 	TERM=xterm-256color XDG_STATE_HOME=/tmp asciinema rec --headless --overwrite --quiet --window-size 166x56 --command "bash artifacts/demo/session.sh" artifacts/demo/qtop_demo.cast && \
 	agg --theme asciinema --bold-is-bright --font-size 12 --last-frame-duration 1 artifacts/demo/qtop_demo.cast qtop_py/contrib/qtop_demo.gif
 

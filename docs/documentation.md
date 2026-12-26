@@ -134,11 +134,11 @@ as they do on a real cluster.
 
 ### Job array demo
 
-`-b demo_arrays` explains a Slurm bug that qtop found
+`-b demo_slurm_arrays` explains a Slurm bug that qtop found
 ([SchedMD/slurm#253](https://github.com/SchedMD/slurm/pull/253)) to an audience:
 
 ```sh
-./qtop -b demo_arrays -Gw
+./qtop -b demo_slurm_arrays -Gw
 ```
 
 On the NVL72 rack of `demo72`, two LHC pool accounts each submit 11 one-GPU tasks
@@ -865,7 +865,7 @@ as `--array=0-30:3`), in every release from 16.05 to 26.11.0 (SchedMD/slurm#253)
 `-b slurm` asks for grouped arrays, without `-r`, and expands them itself. Traces
 saved with `-r` still load, but miss those tasks.
 `qtop_py/contrib/slurm-pr253-squeue-array-step.cast` records the effect and the fix
-(play it with `asciinema play`), and `./qtop -b demo_arrays -Gw` shows the effect
+(play it with `asciinema play`), and `./qtop -b demo_slurm_arrays -Gw` shows the effect
 without a scheduler.
 
 The bundled `squeue` command explicitly selects all states still retained by
@@ -2020,7 +2020,7 @@ the afternoon; it may also requeue `gpu`, `batch` and `transfer` jobs. CPU-only
 while its GPUs are idle. `events.log` lists the failures, drains and
 preemptions, and `sacct.txt` has a `PREEMPTED` row for each requeued run.
 
-`make dev-demo-gif` records `./qtop -b demo_arrays -Gw` in `artifacts/demo/` and turns it
+`make dev-demo-gif` records `./qtop -b demo_slurm_arrays -Gw` in `artifacts/demo/` and turns it
 into the README's demo GIF, `qtop_py/contrib/qtop_demo.gif`, with asciinema's `agg`.
 The README links the GIF by the commit that added it, so a pull request and
 each PyPI release show their own GIF: after committing a new one, point the
