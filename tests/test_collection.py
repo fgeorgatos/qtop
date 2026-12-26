@@ -14,7 +14,7 @@ from types import SimpleNamespace
 import pytest
 from support import wait_until
 
-from qtop_py import configuration, fileutils, utils
+from qtop_py import configuration, fileutils, mcp, metrics, utils
 from qtop_py import core_inputs as inputs
 from qtop_py import core_process as process_io
 from qtop_py import core_yaml_parser as yaml_parser
@@ -288,6 +288,17 @@ def test_autodetection_prefers_legacy_but_explicit_json_is_preserved(monkeypatch
     assert registry.auto_get_avail_batch_system(config, systems) == "slurm"
     assert registry.decide_batch_system("slurm", None, "auto", config["schedulers"], systems, config) == "slurm"
     assert registry.decide_batch_system("slurm_json", None, "auto", config["schedulers"], systems, config) == "slurm_json"
+
+
+def test_a_hyphen_stands_for_the_underscore_of_a_scheduler_name_wherever_one_is_given(tmp_path):
+    config = configuration.with_backend_defaults(yaml_parser.parse(str(ROOT / "qtopconf.yaml")))
+    systems = registry.discover_qtop_batch_systems()
+    for given in (("Slurm-JSON", None, "auto"), (None, "slurm-json", "auto"), (None, None, "slurm-json")):
+        assert registry.decide_batch_system(*given, config["schedulers"], systems, config) == "slurm_json"
+    assert registry.backend_name("my-sched", {"my-sched"}) == "my-sched"  # an installed plugin's own name wins
+    assert mcp._backend("slurm-json") is systems["slurm_json"]
+    with pytest.raises(FileNotFoundError):  # past the check of the name
+        metrics.main([str(tmp_path / "none.json"), "-b", "slurm-json"])
 
 
 def test_live_capture_copies_the_published_trace_set_without_reparsing(frame_context, monkeypatch):

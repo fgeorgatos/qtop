@@ -661,7 +661,8 @@ such as color mappings. For example:
 ```
 
 Scheduler selection has its own precedence: ``-b``, then ``QTOP_SCHEDULER``,
-then the configured ``scheduler``. A selected value of ``auto`` triggers
+then the configured ``scheduler``. All three also accept a hyphen for the underscore
+of a name: ``slurm-json`` selects ``slurm_json``. A selected value of ``auto`` triggers
 command discovery at that point. ``QTOP_COLOR`` supplies the color preference
 when ``-c AUTO`` is used; otherwise a non-empty ``NO_COLOR`` turns color off
 (https://no-color.org). ``python -m qtop_py`` runs qtop like the ``qtop`` command,

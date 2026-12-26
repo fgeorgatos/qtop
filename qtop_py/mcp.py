@@ -116,9 +116,10 @@ class StateSource(object):
 def _backend(name: Optional[str]) -> Any:
     if not name:
         return None
-    from qtop_py.schedulers.registry import discover_qtop_batch_systems
+    from qtop_py.schedulers.registry import backend_name, discover_qtop_batch_systems
 
-    return discover_qtop_batch_systems().get(name)
+    backends = discover_qtop_batch_systems()
+    return backends.get(backend_name(name, backends))
 
 
 def _accelerators(resources: Sequence[Mapping[str, Any]]) -> List[Dict[str, Any]]:
