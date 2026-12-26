@@ -73,6 +73,7 @@ def test_release_notes_add_emoji_pull_requests_and_the_compare_link():
         "* \u2728 Feature: a feature",
         "* \U0001f6e0\ufe0f Tools: a tool",
         "* \U0001f516 Release: update version metadata to 0.9.20261203",
+        *release_notes.VERIFY.format(repo="qtop/qtop", version="0.9.20261203").splitlines(),
         "",
         "### Pull requests",
         "* release sprint: prefixes by @someone in https://github.com/qtop/qtop/pull/1",
@@ -91,6 +92,10 @@ def test_release_notes_main_prints_notes_and_the_draft_command(monkeypatch, tmp_
     out, err = capsys.readouterr()
     assert "* t by @a in u/7" in out and "--title 'v0.9.20261203: Prefixes'" in err
     assert release_notes.main(["--repo", "o/r", "--version", "0.9.1"]) == 2
+    title = tmp_path / "title.txt"  # what release-draft.yml asks for
+    pull = lambda repo, number: ("20261203 (ORCID) (human) release sprint: prefixes", "a", "u/%d" % number)  # noqa: E731
+    assert release_notes.main(["--repo", "o/r", "--commit", "abc", "--title-file", str(title)], read_pr=pull, read_numbers=lambda repo, commit: [8]) == 0
+    assert title.read_text() == "v0.9.20261203: prefixes\n" and "by @a in u/8" in capsys.readouterr().out
     with pytest.raises(SystemExit):
         release_notes.main([])
 

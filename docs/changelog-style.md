@@ -67,9 +67,10 @@ flag, `Bugfix` over `Tests` for a fix that comes with its test, `Release` over
 ## Release notes
 
 `make cd-release-notes` prints the GitHub release notes of the latest version: each
-CHANGELOG item with its emoji, the pull requests and the link to compare with the
-previous version. It also prints the `gh release create --draft` command to run.
-Release notes SHOULD be generated this way rather than written by hand.
+CHANGELOG item with its emoji, how to verify a download, the pull requests and the
+link to compare with the previous version. On a release tag, `release-draft.yml`
+writes the draft with it, themed after the title of the merged pull request; edit the
+draft freely, as a rerun keeps it. By hand, it also prints a `gh release create --draft` command.
 
 ```console
 make cd-release-notes RELEASE_NOTES_ARGS='--pr 632 --theme "Query filters & Slurm link domains"'

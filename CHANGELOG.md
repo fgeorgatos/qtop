@@ -5,6 +5,7 @@ Notable changes by version, newest first. See the
 
 ## 0.9.20261220
 
+- Release: the release workflow writes the draft's title and notes, which a rerun leaves alone
 - Release: update version metadata to 0.9.20261220
 
 ## 0.9.20261219
