@@ -3,6 +3,10 @@
 Notable changes by version, newest first. See the
 [roadmap](ROADMAP.md#now-validate-and-deliver-10) for 1.0 release gates.
 
+## 0.9.20261220
+
+- Release: update version metadata to 0.9.20261220
+
 ## 0.9.20261219
 
 - CI: the release recording plays in full; asciinema on macOS showed only its first lines
