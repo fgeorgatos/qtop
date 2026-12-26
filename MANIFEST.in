@@ -18,6 +18,8 @@ include setup.py
 include .gitlab-ci.yml
 recursive-include .github/workflows *.yml
 recursive-include docs *.md *.1 *.json
+# Links to the same files in docs/OpenSSF, for old addresses.
+exclude docs/openssf-readiness.md docs/secure-coding-pyscg.md docs/supply-chain-sbom.md docs/threat-model.md
 recursive-include tools *.py
 recursive-include cicd/cd *.py
 include cicd/cicd.mk
