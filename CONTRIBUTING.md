@@ -47,7 +47,7 @@ Please follow these contribution conventions:
   protoclusters or early HPC environments before extra packages,
   internet access, or administrator-managed Python stacks are available.
   CI and developer-only dependencies MUST stay pinned and isolated from
-  the runtime path. Version updates SHOULD wait for
+  the runtime path, and dependency updates SHOULD wait for
   Dependabot's monthly pull request, except for security fixes; they are checked
   against OSV in CI; see [vulnerable dependencies](SECURITY.md#vulnerable-dependencies)
 - PRs SHOULD provide at least one screenshot proving good conformance on python3.6/rhel8 because several clusters still use that

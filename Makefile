@@ -75,7 +75,8 @@ OSPS_DIR ?= artifacts/osps
 # Outside the checkout: Darnit's binary-artifact controls (OSPS-QA-05) scan every file in it, ignored ones too.
 OSPS_VENV ?= $(or $(RUNNER_TEMP),$(TMPDIR),/tmp)/qtop-osps-venv
 ZIZMOR_VENV ?= build/zizmor-venv
-OSPS_TOOLS ?= darnit-mcp==0.1.1 zizmor==1.32.0
+# Darnit's own parts too: 0.2.0 leaves 26 controls to an LLM instead of judging them.
+OSPS_TOOLS ?= darnit-mcp==0.1.1 darnit-core==0.1.1 darnit-baseline==0.1.1 darnit-gittuf==0.1.1 darnit-reproducibility==0.1.1 zizmor==1.32.0
 # agent-check: the pinned requirements-ci.txt tools on any OS with uv, cached, no venv and no uv.lock;
 # pyright[nodejs] bundles node (same pinned pyright), where nodeenv cannot download one.
 # check-commits runs the pinned ruff and pytest, whatever python3 has installed
