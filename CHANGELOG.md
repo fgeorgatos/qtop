@@ -5,6 +5,7 @@ Notable changes by version, newest first. See the
 
 ## 0.9.20261220
 
+- Bugfix: an odd Flux resource list no longer slows qtop down; also in the PBS sample check
 - CI: baseline image `20261226-2024` replaces `20261224-2350`: same packages, user renamed to `ci`
 - CI: the coverage job runs on Python 3.15.3
 - CI: the weekly OSPS audit pins every part of Darnit; the newer ones leave 26 controls unjudged
