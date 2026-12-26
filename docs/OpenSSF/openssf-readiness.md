@@ -75,7 +75,7 @@ Use these starting points when completing the
 | License and contribution process | [LICENSE](../../LICENSE), [CONTRIBUTING](../../CONTRIBUTING.md), [Code of Conduct](../../CODE_OF_CONDUCT.md) |
 | Vulnerability reporting | [SECURITY.md](../../SECURITY.md); confirm the private reporting channel works |
 | Automated quality/security checks | [CI contract](../ci-structure.md), [security review](secure-coding-pyscg.md); retain revision-specific run evidence |
-| Release and supply-chain gaps | [Roadmap](../../ROADMAP.md), [supply-chain plan](supply-chain-sbom.md) |
+| Release and supply-chain gaps | [Roadmap](../ROADMAP.md), [supply-chain plan](supply-chain-sbom.md) |
 
 The README badge points to the registered project:
 

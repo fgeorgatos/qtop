@@ -40,7 +40,7 @@ maximum of a per-CPU value such as temperature, as two extra lines.
 Each node has one state cell (and a Slurm state marker such as `*` or `~`), and
 GPUs, TPUs and NPUs have their own cells with `?` when their use is unknown.
 There is no per-CPU measurement: qtop reads scheduler output only, and live
-telemetry (NVML, temperatures) is deferred on the [roadmap](../ROADMAP.md), with a
+telemetry (NVML, temperatures) is deferred on the [roadmap](ROADMAP.md), with a
 telemetry vocabulary tracked in [#553](https://github.com/qtop/qtop/issues/553).
 
 **Open questions.** Which per-CPU or per-device values matter to you, and where do
@@ -124,4 +124,4 @@ a use case to move forward.
 - **Accessibility.** Colour choices that work with colour-vision deficiencies, and
   views that read well without colour (`-c OFF`).
 - **Other consumers.** A stable machine-readable output (on the
-  [roadmap](../ROADMAP.md)) for dashboards built on qtop's view of the cluster.
+  [roadmap](ROADMAP.md)) for dashboards built on qtop's view of the cluster.

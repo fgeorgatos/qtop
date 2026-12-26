@@ -11,7 +11,7 @@ header:
 project:
   name: qtop
   homepage: https://github.com/qtop/qtop
-  roadmap: https://github.com/qtop/qtop/blob/develop/ROADMAP.md
+  roadmap: https://github.com/qtop/qtop/blob/develop/docs/ROADMAP.md
   administrators:
     - name: Fotis Georgatos
       primary: true

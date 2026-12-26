@@ -129,7 +129,7 @@ interfaces change. Cosmetic comments, redundant docstrings and trivial-only PRs 
 demonstrable value SHOULD NOT be added.
 Public modules, classes and functions MUST carry a one-line Google-style docstring (ruff `D`);
 the type hints carry the types, so `Args:`/`Raises:` SHOULD appear only where behaviour needs it.
-Top progress checklists in `ROADMAP.md` and `docs/OpenSSF/secure-coding-pyscg.md`
+Top progress checklists in `docs/ROADMAP.md` and `docs/OpenSSF/secure-coding-pyscg.md`
 MUST stay accurate: check implemented work and leave remaining work or release evidence open.
 `[CI]` MUST be used only when a configured CI gate fails on the stated check; identify its
 target or evidence and scope. Optional/report-only tooling and external service

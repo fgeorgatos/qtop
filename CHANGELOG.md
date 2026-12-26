@@ -1,7 +1,7 @@
 # Changelog
 
 Notable changes by version, newest first. See the
-[roadmap](ROADMAP.md#now-validate-and-deliver-10) for 1.0 release gates.
+[roadmap](docs/ROADMAP.md#now-validate-and-deliver-10) for 1.0 release gates.
 
 ## 0.9.20261220
 
@@ -10,6 +10,7 @@ Notable changes by version, newest first. See the
 - CI: the coverage job runs on Python 3.15.3
 - CI: the weekly OSPS audit pins every part of Darnit; the newer ones leave 26 controls unjudged
 - CI: the release recording plays the session of the README's animation, scene by scene
+- Docs: `ROADMAP.md` moves to docs/; `QUICKSTART.md`, only a pointer to the one in docs/, is gone
 - Docs: the OpenSSF documents and the threat model live in docs/OpenSSF; the old paths link to them
 - Docs: the SonarQube review covers the 35 findings of the f366b0d scan and how to accept them
 - Feature: scheduler names accept a hyphen for the underscore: `-b slurm-json` is `slurm_json`
