@@ -37,7 +37,7 @@ own validation logic in YAML.
 The weekly `CI: OSPS baseline` workflow is GitHub-only because its OSPS
 Baseline controls read GitHub repository settings; it calls the shared
 `make ci-osps-audit` target and is report-only (see
-[OpenSSF readiness](openssf-readiness.md#osps-baseline-audit)).
+[OpenSSF readiness](OpenSSF/openssf-readiness.md#osps-baseline-audit)).
 Codacy analyses `qtop_py/` and the CI configuration; `.codacy.yml` excludes
 `tests/`, `tools/` and `cicd/cd/`, harnesses that run subprocesses and use fixture paths by
 design and are covered by ruff, CodeQL and the gates above. Runtime findings left
@@ -88,7 +88,7 @@ and the release's Python (3.12.3; another zlib may compress differently). The sd
 not covered: setuptools stamps its members with the checkout's file times.
 Then `make cd-sbom cd-sbom-build` writes CycloneDX SBOMs of the installed wheel and of
 the build environment to `artifacts/sbom/`, kept as build artifacts; see
-[supply-chain-sbom.md](supply-chain-sbom.md).
+[supply-chain-sbom.md](OpenSSF/supply-chain-sbom.md).
 
 The GitHub release workflow already calls `make ci-github-build`, so validation must
 pass before its artifact upload and downstream PyPI publishing job. GitLab's build
@@ -175,9 +175,11 @@ may do:
 - `check` (read-only) verifies the new attestations as a consumer would.
 
 Consumers verify `attest.yml` as the signer (`ATTEST_SIGNER`), so no step of its caller can produce a
-valid attestation; [SLSA Build L3](supply-chain-sbom.md#slsa-build-level-3) lists what this covers.
-`release-assets` then attaches the distributions, SBOMs, signature bundles and recording to the draft
-release, creating it if needed. Published releases are immutable, so publish the draft only once it
+valid attestation; [SLSA Build L3](OpenSSF/supply-chain-sbom.md#slsa-build-level-3) lists what this covers.
+`notes` (read-only) writes the title and the release notes from the tagged CHANGELOG and the merged pull
+request. `release-assets`, the only job that can edit a release, runs no project code: it creates the
+draft with them, unless there is one, and attaches the distributions, SBOMs, signature bundles and
+recording. Published releases are immutable, so publish the draft only once it
 lists those files: `release.yml` then downloads the distributions, verifies their attestations
 against the tag and uploads them to PyPI, building nothing. A broken or hostile tool can therefore
 fail a release, but cannot change or sign what ships; the SBOM it writes is still signed as written,
@@ -251,12 +253,20 @@ differs from `qtop_py.__version__` fails before building or reaching PyPI. A sec
 of the same date is `<version>.post1`: PyPI refuses other suffixes, such as `bis`.
 This gate is temporary until the 1.0 namespace change. After publishing, the
 `verify-published` job installs the release from PyPI and runs the README's job array demo
-(`-b demo_arrays`), once with `-c OFF` and once with `-c ON`.
+(`-b demo_slurm_arrays`), once with `-c OFF` and once with `-c ON`.
 
-After the release pull request merges, the maintainer runs `make cd-release-sign` in a terminal: it
-reads the version from qtop/qtop's `develop`, signs `v<version>` there with the GPG key listed on
-their GitHub account, verifies it and pushes nothing. `CHECK=1` only shows what it would sign;
-`COMMIT=<sha>` picks an earlier commit of `develop`. Check a tag with `git tag -v`. Tags up to v0.9.20261215 are unsigned. `make cd-release-audit` reports CHANGELOG sections without a
+After the release pull request merges, the maintainer runs two commands in a terminal, logged in with `gh`:
+
+1. `make cd-release` reads the version from qtop/qtop's `develop` and refuses unless every CI run of
+   that push has passed. It signs `v<version>` there with the GPG key listed on their GitHub account,
+   verifies it and pushes it, which starts `release-draft.yml`. `CHECK=1` only shows what it would
+   sign; `COMMIT=<sha>` picks an earlier commit of `develop`. `make cd-release-sign` signs without pushing.
+2. `make cd-release-finish`, once that run ends, shows the draft and asks before it publishes it. It
+   then waits for `release.yml` and moves `main` to the release; if publishing fails, `main` stays.
+   Publishing on the website first is fine, and so is running it again: finished steps are skipped.
+
+No workflow moves `main`: its token cannot pass the branch's protection, and its push would start no CI.
+Check a tag with `git tag -v`. Tags up to v0.9.20261215 are unsigned. `make cd-release-audit` reports CHANGELOG sections without a
 tag, bare or lightweight tags and tags whose `__version__` differs, from local tags
 (`git fetch --tags` first). It is non-blocking for now: `--strict` (via
 `RELEASE_AUDIT_ARGS`) exits 1 on findings, and it is not part of `pre-pr` or CI.
@@ -476,7 +486,7 @@ inherited by instrumented subprocesses and contaminate their stderr. GitHub
 and GitLab therefore use the same branch-capable default, keeping exact-output
 assertions intact. Explicit local core overrides remain available.
 
-GitHub's `CI: coverage` job is the exception: it runs on CPython 3.15.2, GitHub's
+GitHub's `CI: coverage` job is the exception: it runs on CPython 3.15.3, GitHub's
 only Python 3.15 suite run on pull requests, where the sysmon core measures branches, with
 `COVERAGE_CORE=sysmon`. That cuts the
 instrumented suite by about a quarter. The gate covers `qtop_py/` only, so the
@@ -525,9 +535,9 @@ qtop-release-evidence artifact, and the release attaches it as
 `qtop-release-evidence.json`. GitLab retains it with the build artifacts.
 
 The same `verify` job runs `make cd-release-cast`, and the release also attaches
-`qtop-<version>.cast`: an asciinema recording of that release rendering the committed Slurm
-`nvl72` sample at a fixed terminal size. Play it with `asciinema play` in a window of at least 166x66; as the input never
-changes, a diff of two releases' recordings shows what changed in qtop's output. It is not
+`qtop-<version>.cast`: an asciinema recording of that release playing the session of the README's
+animation, `qtop -b demo_slurm_arrays -Gw`. Play it with `asciinema play` in a window of at least 166x56; as the scenes never
+change and the clock is stopped, a diff of two releases' recordings shows what changed in qtop's output. It is not
 signed or inventoried, and like the expected-states exports it can be collected in the
 `qtop-artifacts` repository later.
 

@@ -35,7 +35,7 @@ GOLDEN_PBS_SAMPLES = (
 )
 
 
-JOB_ROW = re.compile(r"^\s*\d[\d\[\]-]*[.\w-]*\S*\s+\S")  # qstat: "1234.server  name  user ..."
+JOB_ROW = re.compile(r"^\s*\d\S*\s+\S")  # qstat: "1234.server  name  user ..."
 NQS_ROW = re.compile(r"^\s*\d+:\s+\S+\s+\d+\s")  # legacy NQS qstat: "1:  name  1234 ..."
 
 

@@ -134,11 +134,11 @@ as they do on a real cluster.
 
 ### Job array demo
 
-`-b demo_arrays` explains a Slurm bug that qtop found
+`-b demo_slurm_arrays` explains a Slurm bug that qtop found
 ([SchedMD/slurm#253](https://github.com/SchedMD/slurm/pull/253)) to an audience:
 
 ```sh
-./qtop -b demo_arrays -Gw
+./qtop -b demo_slurm_arrays -Gw
 ```
 
 On the NVL72 rack of `demo72`, two LHC pool accounts each submit 11 one-GPU tasks
@@ -661,7 +661,8 @@ such as color mappings. For example:
 ```
 
 Scheduler selection has its own precedence: ``-b``, then ``QTOP_SCHEDULER``,
-then the configured ``scheduler``. A selected value of ``auto`` triggers
+then the configured ``scheduler``. All three also accept a hyphen for the underscore
+of a name: ``slurm-json`` selects ``slurm_json``. A selected value of ``auto`` triggers
 command discovery at that point. ``QTOP_COLOR`` supplies the color preference
 when ``-c AUTO`` is used; otherwise a non-empty ``NO_COLOR`` turns color off
 (https://no-color.org). ``python -m qtop_py`` runs qtop like the ``qtop`` command,
@@ -865,7 +866,7 @@ as `--array=0-30:3`), in every release from 16.05 to 26.11.0 (SchedMD/slurm#253)
 `-b slurm` asks for grouped arrays, without `-r`, and expands them itself. Traces
 saved with `-r` still load, but miss those tasks.
 `qtop_py/contrib/slurm-pr253-squeue-array-step.cast` records the effect and the fix
-(play it with `asciinema play`), and `./qtop -b demo_arrays -Gw` shows the effect
+(play it with `asciinema play`), and `./qtop -b demo_slurm_arrays -Gw` shows the effect
 without a scheduler.
 
 The bundled `squeue` command explicitly selects all states still retained by
@@ -2020,7 +2021,7 @@ the afternoon; it may also requeue `gpu`, `batch` and `transfer` jobs. CPU-only
 while its GPUs are idle. `events.log` lists the failures, drains and
 preemptions, and `sacct.txt` has a `PREEMPTED` row for each requeued run.
 
-`make dev-demo-gif` records `./qtop -b demo_arrays -Gw` in `artifacts/demo/` and turns it
+`make dev-demo-gif` records `./qtop -b demo_slurm_arrays -Gw` in `artifacts/demo/` and turns it
 into the README's demo GIF, `qtop_py/contrib/qtop_demo.gif`, with asciinema's `agg`.
 The README links the GIF by the commit that added it, so a pull request and
 each PyPI release show their own GIF: after committing a new one, point the
@@ -2107,7 +2108,7 @@ distinct architectures, from 8-GPU servers to NVL72 racks and CPU-only systems.
 
 Each field is meant to come from one such source, so that a later qtop can
 derive the map instead of having it written; pinning fields (cgroup cpusets)
-are planned ([roadmap](../ROADMAP.md#hardware-map)). Name the file in your `qtopconf.yaml`,
+are planned ([roadmap](ROADMAP.md#hardware-map)). Name the file in your `qtopconf.yaml`,
 or with `-o`; qtop checks it before the first frame and refuses to start if a
 line is wrong, naming the line:
 

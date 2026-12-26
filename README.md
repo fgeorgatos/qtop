@@ -6,7 +6,7 @@
 [![License: MIT](https://img.shields.io/github/license/qtop/qtop)](LICENSE)
 ![Python 3](https://img.shields.io/badge/python-3.x-blue.svg)
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/qtop/qtop/badge)](https://scorecard.dev/viewer/?uri=github.com/qtop/qtop)
-[![Security Insights metadata](https://img.shields.io/badge/Security_Insights-v2.2.0-blue)](security-insights.yml)
+[![Security Insights metadata](https://img.shields.io/badge/Security_Insights-v2.2.0-blue)](docs/OpenSSF/security-insights.yml)
 [![OpenSSF Best Practices](https://www.bestpractices.dev/projects/16179/badge)](https://www.bestpractices.dev/projects/16179)
 
 qtop is a scheduler-independent observability layer for HPC & AI clusters, with a fast terminal interface. It is a portable, dependency-light cluster observability and scheduler debugging tool for Slurm, PBS, SGE and OAR - and even more, via a generic mechanism of plugins.
@@ -16,7 +16,7 @@ See your whole cluster in one terminal. Capture it. Replay it. Compare it.
 ![qtop watching two LHC pool accounts run equal GPU job arrays on a simulated NVL72 rack](https://raw.githubusercontent.com/qtop/qtop/2c5b1343ad0c11c55316a81708d388801bae0d8b/qtop_py/contrib/qtop_demo.gif)
 
 Two equal job arrays, yet `atlasprd` is one task short until they span six trays: a Slurm bug that qtop found
-([SchedMD/slurm#253](https://github.com/SchedMD/slurm/pull/253)). See it live with `./qtop -b demo_arrays -Gw`.
+([SchedMD/slurm#253](https://github.com/SchedMD/slurm/pull/253)). See it live with `./qtop -b demo_slurm_arrays -Gw`.
 
 ## Why qtop?
 
@@ -176,7 +176,7 @@ gates, including coverage, type checks and both parser fuzzers. See
 - [Code of conduct](CODE_OF_CONDUCT.md)
 - [Security policy](SECURITY.md)
 - [Getting help](SUPPORT.md)
-- [OpenSSF metadata, badge and baseline audit](docs/openssf-readiness.md)
+- [OpenSSF metadata, badge and baseline audit](docs/OpenSSF/openssf-readiness.md)
 - [Issue tracker](https://github.com/qtop/qtop/issues)
 
 Bug reports with captured scheduler samples are especially valuable. New scheduler plugins, sample fixtures, documentation improvements and portability fixes are welcome.

@@ -61,7 +61,7 @@ def test_release_cli_writes_only_when_requested(tmp_path, monkeypatch, capsys, w
     monkeypatch.setattr("sys.argv", ["prepare-release", "--version", "0.9.20990101", "version.txt"] + (["--write"] if write else []))
     prepare_release.main()
     assert (tmp_path / "version.txt").exists() is write
-    assert ("make cd-release-sign" in capsys.readouterr().err) is write
+    assert ("make cd-release" in capsys.readouterr().err) is write
 
 
 def test_release_sign_takes_the_version_from_develop_and_refuses_a_second_tag(tmp_path):

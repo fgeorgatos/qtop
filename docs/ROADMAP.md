@@ -23,7 +23,7 @@ Last reviewed: 2026-12-20 (open items checked against the source, documentation 
   not a claim that a particular run passed or that branch protection requires it.
 - Optional local targets, report-only analyzers, nightly-wide lanes
   and external service activation do not count as enforced checks.
-  See [the CI contract](docs/ci-structure.md#the-makefile-contract).
+  See [the CI contract](ci-structure.md#the-makefile-contract).
   Release availability is recorded separately in the changelog.
 
 Issues track implementation details. This roadmap tracks priorities,
@@ -57,10 +57,10 @@ or a release is prepared.
   - [ ] Record passing compatibility and installation evidence for the chosen 1.0 revision.
 
 - [x] Document the supported environment matrix.
-  - [x] Identify configured Linux/interpreter lanes in the [CI structure](docs/ci-structure.md) and linked matrix workflows; passing-run evidence remains release-specific.
-  - [x] Distinguish runtime compatibility from developer-tool requirements in [README.md](README.md), [CONTRIBUTING.md](CONTRIBUTING.md) and CI dependency markers.
+  - [x] Identify configured Linux/interpreter lanes in the [CI structure](ci-structure.md) and linked matrix workflows; passing-run evidence remains release-specific.
+  - [x] Distinguish runtime compatibility from developer-tool requirements in [README.md](../README.md), [CONTRIBUTING.md](../CONTRIBUTING.md) and CI dependency markers.
   - [x] State native Windows/WSL scope and POSIX-only test limits in
-    [local testing](docs/local-testing.md); a GitHub job smoke-tests native Windows.
+    [local testing](local-testing.md); a GitHub job smoke-tests native Windows.
   - [x] Newer Python compatibility ([#546](https://github.com/qtop/qtop/issues/546)): CPython 3.15 runs the suite in
     the GitHub `CI: coverage` job, and the GitLab nightly matrix adds PyPy lanes.
 
@@ -76,7 +76,7 @@ or a release is prepared.
   - [ ] Triage findings and resolve release blockers before declaring 1.0 ready.
 
 - [ ] Establish explicit validation coverage for SLURM, PBS, SGE and OAR.
-  - [ ] Record live-test evidence separately from the implemented [fixture gates](docs/ci-sample-gates.md).
+  - [ ] Record live-test evidence separately from the implemented [fixture gates](ci-sample-gates.md).
   - [x] [CI] Run existing empty/malformed-input, array/task, parallel-job and state regressions through `make test`; expand coverage as new failures are found.
   - [x] [CI] Check committed fixture accounting and exports through backend tests, `tests/test_runtime.py` and `make backend-validation`.
   - [ ] Resolve or explicitly defer reproducible correctness bugs.
@@ -97,7 +97,7 @@ or a release is prepared.
   - [x] [CI] Reproduce normalized state and rendering from support snapshots in `tests/test_sample.py`.
   - [x] [CI] Check anonymized snapshot job/node/queue links and configuration masking in `tests/test_sample.py`.
   - [x] [CI] Test snapshot archive creation/loading, invalid payloads and disabled imported lookup commands in `tests/test_sample.py`.
-  - [x] Document masking scope and limitations in [the user guide](docs/documentation.md) and [security guide](docs/secure-coding-pyscg.md).
+  - [x] Document masking scope and limitations in [the user guide](documentation.md) and [security guide](OpenSSF/secure-coding-pyscg.md).
   - [x] `-A` is no longer experimental and needs no `-e` since 0.9.20261111
     ([#548](https://github.com/qtop/qtop/issues/548)).
 
@@ -115,7 +115,7 @@ or a release is prepared.
   - [x] [CI] Run `make ci-legacy-install-check` in the required AlmaLinux 8 / Python 3.6 jobs.
   - [x] Provide preview/write release preparation with dirty-file, version and
     tag checks in `cicd.cd.prepare_release` and `tests/test_prepare_release.py`;
-    see [release preparation](docs/ci-structure.md#release-preparation).
+    see [release preparation](ci-structure.md#release-preparation).
 
 - [x] Publish a current, consistent release.
   - [x] Align the source version, Git tag, release notes and PyPI artifacts.
@@ -124,8 +124,8 @@ or a release is prepared.
       or rework it with the 1.0 namespace change.
     - [x] [CI] `release-draft.yml` runs the core matrix (`nightly-core.yml`) on the release tag
       and signs or publishes nothing unless it passes.
-  - [x] Summarize user-visible changes ([CHANGELOG.md](CHANGELOG.md)) and
-    [known limitations](docs/documentation.md#known-limitations).
+  - [x] Summarize user-visible changes ([CHANGELOG.md](../CHANGELOG.md)) and
+    [known limitations](documentation.md#known-limitations).
   - [x] [CI] Verify installation from the published package: `release.yml`'s `verify-published` job, first run with
     the release after 0.9.20261211.
   - [x] Update installation documentation once publication is confirmed.
@@ -141,9 +141,9 @@ or a release is prepared.
 - [ ] Validate the 1.0 user documentation.
   - [x] [CI] Run the quickstart's trace, capture and export commands and parse the README's (`tests/test_quickstart.py`).
   - [ ] Check the user guide's installation, replay and troubleshooting examples against the release revision.
-  - [x] Document [what each scheduler needs](docs/documentation.md#what-each-scheduler-needs) and the supported environments.
-  - [x] Identify experimental features individually: [experimental features](docs/documentation.md#experimental-features).
-  - [x] Preserve historical release information ([CHANGELOG.md](CHANGELOG.md)).
+  - [x] Document [what each scheduler needs](documentation.md#what-each-scheduler-needs) and the supported environments.
+  - [x] Identify experimental features individually: [experimental features](documentation.md#experimental-features).
+  - [x] Preserve historical release information ([CHANGELOG.md](../CHANGELOG.md)).
   - [x] Documentation refresh [#498](https://github.com/qtop/qtop/issues/498) and history reconciliation
     [#489](https://github.com/qtop/qtop/issues/489) are closed.
 
@@ -157,9 +157,9 @@ or a release is prepared.
 ## Next: Strengthen Data and Maintainability
 
 - [ ] Define the machine-readable output contract.
-  - [x] Document current `-E` structure and scope in [the user guide](docs/documentation.md).
+  - [x] Document current `-E` structure and scope in [the user guide](documentation.md).
   - [x] Document current fields/types, identity and missing-value semantics in
-    the [schema guide](docs/cluster-state-model.md) and `core_state_types.py`.
+    the [schema guide](cluster-state-model.md) and `core_state_types.py`.
   - [x] Define schema-version, beta revision and replay compatibility contracts
     with Python regressions and the shared Python/CUE fixture corpus.
   - [ ] Define concrete timestamps and generic quantities/units when a backend
@@ -167,14 +167,14 @@ or a release is prepared.
   - [x] [CI] Check scheduler exports and normalized-state round trips in `tests/test_runtime.py` and `tests/test_cluster_state.py`.
   - [ ] Open a separate proposal if live streaming has a demonstrated use case.
 
-- [ ] Make qtop's samples useful for audit and governance ([guide](docs/audit.md)).
+- [ ] Make qtop's samples useful for audit and governance ([guide](audit.md)).
   - [x] Samples with a UTC time reference, a device-hours report with input hashes, and a check of `sacct`
     against them (`qtop_py/audit.py`, `tests/test_audit.py`).
   - [ ] Try the `sacct` check on a live Slurm cluster.
   - [ ] Record accounts, QOS and job times, once a site says which questions its auditors ask.
 
 - [x] Separate parsing, normalized state and presentation incrementally.
-  - [x] Extract normalized state, snapshot support and viewport helpers with focused interfaces ([architecture](docs/architecture.md)).
+  - [x] Extract normalized state, snapshot support and viewport helpers with focused interfaces ([architecture](architecture.md)).
   - [x] Separate explicit MVU model/update, snapshot queries and terminal presentation.
   - [x] Remove runtime-global dependencies from the new MVU path; runtime tests
     reject module-state mutation.
@@ -185,7 +185,7 @@ or a release is prepared.
     Python 3.6 compatibility remains a requirement for future changes.
   - [x] Document incremental plugin/schema boundaries and retain the viewport
     in the UI layer; see
-    [readiness](docs/architecture.md#extension-boundaries-and-readiness).
+    [readiness](architecture.md#extension-boundaries-and-readiness).
 
 - [ ] Expand scheduler regression coverage as bugs are resolved.
   - [x] [CI] Reject malformed PBS allocation prefixes, including a malformed
@@ -194,26 +194,26 @@ or a release is prepared.
   - [ ] Use synthetic or explicitly approved anonymized snapshots.
   - [ ] Document fixture provenance and expected behavior.
   - [x] Provide `dev-test-fast` and a one-command local gate run (`uvx nox`);
-    [local testing](docs/local-testing.md) keeps the full gate distinct.
+    [local testing](local-testing.md) keeps the full gate distinct.
 
 ## Later: Conditional Expansion
 
 Open items here are proposals, not 1.0 release requirements.
 
-- [x] Add repository-scoped [Security Insights](security-insights.yml) and
-  [OpenSSF preparation/evidence guidance](docs/openssf-readiness.md).
+- [x] Add repository-scoped [Security Insights](OpenSSF/security-insights.yml) and
+  [OpenSSF preparation/evidence guidance](OpenSSF/openssf-readiness.md).
 - [ ] Complete Best Practices/OSPS assessments and verify external repository
   settings against their evidence requirements.
   - [x] Publish the Best Practices project 16179 reference and dynamic badge in
-    README; [readiness guidance](docs/openssf-readiness.md) separates
+    README; [readiness guidance](OpenSSF/openssf-readiness.md) separates
     registration from assessment completion.
 - [x] Add release SBOMs/provenance and evaluate Darnit, Minder or Gemara consumers
   when their evidence and permission requirements are defined.
   - [x] Generate, attest and attach release SBOMs and build provenance in
-    `release-draft.yml`; see [supply-chain plan](docs/supply-chain-sbom.md).
+    `release-draft.yml`; see [supply-chain plan](OpenSSF/supply-chain-sbom.md).
   - [x] Evaluate Darnit, Minder or Gemara consumers: Darnit runs report-only
     (`make ci-osps-audit`); Privateer/Gemara and Minder are deferred with reasons in
-    [OpenSSF readiness](docs/openssf-readiness.md#future-integrations).
+    [OpenSSF readiness](OpenSSF/openssf-readiness.md#future-integrations).
 
 - [ ] Add HTCondor support.
   - [x] Synthetic JSON ClassAd traces in `tests/plugins/htcondor_samples/basic`.
@@ -272,20 +272,20 @@ chosen release revision.
 #### Shared Local Validation and Artifacts
 
 - [x] [CI] Shared Makefile validation entry points: `ci`, `ci-github`,
-  `ci-gitlab` and the git-free `ci-nightly` path ([Makefile](Makefile)).
+  `ci-gitlab` and the git-free `ci-nightly` path ([Makefile](../Makefile)).
 - [x] [CI] Ruff lint and format checks through `make lint format-check`.
-- [x] Local fix targets and a pre-commit Ruff hook ([.pre-commit-config.yaml](.pre-commit-config.yaml)).
+- [x] Local fix targets and a pre-commit Ruff hook ([.pre-commit-config.yaml](../.pre-commit-config.yaml)).
 - [x] [CI] Modern-Python contracts and type checking with Mypy, Pyright and ty
   through `make type-check`.
 - [x] [CI] Bounded coverage-guided parser fuzzing through `make dev-coverage-fuzz`.
 - [x] [CI] Hypothesis property regressions included in the full pytest suite.
 - [x] Pinned modern CI dependencies with a separate dependency-light legacy
-  path ([requirements-ci.txt](requirements-ci.txt)).
+  path ([requirements-ci.txt](../requirements-ci.txt)).
 - [x] [CI] pytest suite execution through `make test`.
 - [x] [CI] coverage.py terminal reporting and Cobertura XML through
   `make coverage` and `make ci-coverage-xml`.
 - [x] [CI] Diff/source fortifications: generated-file review warnings, added-text
-  checks in [repo_sanity.py](tools/repo_sanity.py), with unsuppressible Ruff
+  checks in [repo_sanity.py](../tools/repo_sanity.py), with unsuppressible Ruff
   rules rejecting `eval()` and wildcard imports.
 - [x] [CI] Tracked-text UTF-8, bidi, invisible-character and confusable-character
   audits with report artifacts through `make ci-repo-sanity` (both primary PR lanes;
@@ -310,53 +310,53 @@ chosen release revision.
 
 - [x] Branch/PR validation across configured modern Python versions,
   a separate AlmaLinux 8 / Python 3.6 gate, and integrated type/fuzz/coverage
-  checks; package artifacts are validated independently ([build.yml](.github/workflows/build.yml)).
+  checks; package artifacts are validated independently ([build.yml](../.github/workflows/build.yml)).
 - [x] Manual shared CI dispatch and Cobertura artifacts in the primary workflow
-  ([build.yml](.github/workflows/build.yml)).
+  ([build.yml](../.github/workflows/build.yml)).
 - [x] Scheduled/manual distro and interpreter matrix in two runs, a blocking
   core and a wider drift watch, with retained validation artifacts
-  ([nightly-core.yml](.github/workflows/nightly-core.yml),
-  [nightly-wide.yml](.github/workflows/nightly-wide.yml)).
+  ([nightly-core.yml](../.github/workflows/nightly-core.yml),
+  [nightly-wide.yml](../.github/workflows/nightly-wide.yml)).
 - [x] OpenSSF Scorecard analysis, SARIF artifacts/code-scanning uploads
   and public-result publication from `main`
-  ([scorecard.yml](.github/workflows/scorecard.yml)).
+  ([scorecard.yml](../.github/workflows/scorecard.yml)).
 - [x] Commit-SHA-pinned actions, explicit workflow permissions and
   checkout without persisted credentials.
 - [x] Published-release workflow that validates, builds distributions
   and publishes through the `pypi` environment using OIDC
-  ([release.yml](.github/workflows/release.yml)); successful delivery
+  ([release.yml](../.github/workflows/release.yml)); successful delivery
   requires the corresponding PyPI trusted-publisher/environment setup.
 
 #### GitLab CI
 
 - [x] Modular test/coverage, build, security, nightly-matrix and Scorecard
   configuration with duplicate-push-pipeline suppression
-  ([.gitlab-ci.yml](.gitlab-ci.yml)).
+  ([.gitlab-ci.yml](../.gitlab-ci.yml)).
 - [x] Modern-Python validation and AlmaLinux 8 / Python 3.6 compatibility
-  jobs using shared Makefile targets ([test configuration](cicd/ci/test.gitlab-ci.yml)).
+  jobs using shared Makefile targets ([test configuration](../cicd/ci/test.gitlab-ci.yml)).
 - [x] Source/wheel builds after validation, with retained distribution
-  artifacts ([build configuration](cicd/ci/build.gitlab-ci.yml)).
+  artifacts ([build configuration](../cicd/ci/build.gitlab-ci.yml)).
 - [x] Cobertura coverage reports for merge-request presentation
-  ([test/coverage configuration](cicd/ci/test.gitlab-ci.yml)).
+  ([test/coverage configuration](../cicd/ci/test.gitlab-ci.yml)).
 - [x] SAST, IaC SAST and Secret Detection template integration
-  ([security configuration](cicd/ci/security.gitlab-ci.yml)).
+  ([security configuration](../cicd/ci/security.gitlab-ci.yml)).
 - [x] Dependency Scanning v2 template integration targeting
   `requirements-ci.txt`; execution requires the applicable GitLab tier.
 - [x] Ruff-derived GitLab Code Quality reports, pinned pip-licenses
   Markdown/JSON reports and repository-sanity report jobs.
 - [x] Scheduled/manual compatibility matrix using `NIGHTLY_MATRIX=1`
-  ([matrix configuration](cicd/ci/nightly-matrix.gitlab-ci.yml)); a GitLab
+  ([matrix configuration](../cicd/ci/nightly-matrix.gitlab-ci.yml)); a GitLab
   pipeline schedule must be configured separately.
 - [x] Optional scheduled/manual Scorecard job using `SCORECARD=1`, with
   a digest-pinned image and JSON artifacts
-  ([Scorecard configuration](cicd/ci/scorecard.gitlab-ci.yml)); requires
+  ([Scorecard configuration](../cicd/ci/scorecard.gitlab-ci.yml)); requires
   schedule/variable setup and the documented GitHub authentication token.
 
 #### Compatibility Matrix and Packaging Helpers
 
 - [x] Shared distro bootstrap/lane runner for both CI providers, including
   isolated environments for modern distro interpreters and private
-  pytest temporary roots ([cicd/ci/scripts/matrix_lane.sh](cicd/ci/scripts/matrix_lane.sh)).
+  pytest temporary roots ([cicd/ci/scripts/matrix_lane.sh](../cicd/ci/scripts/matrix_lane.sh)).
 - [x] Source and wheel builds through `build`, `ci-github-build`,
   `ci-gitlab-build` and `dist`, plus package-version reporting.
 - [x] Generated-output cleanup and complete local rerun helpers;
@@ -366,9 +366,9 @@ chosen release revision.
 Bandit, standalone pip-audit/gitleaks/detect-secrets gates, DAST, container
 scanning and GitLab Advanced SAST are not implemented as active gates in
 the current pipeline. Historical local scanner baselines are documented
-in [the security assessment](docs/secure-coding-pyscg.md).
+in [the security assessment](OpenSSF/secure-coding-pyscg.md).
 
-See [CHANGELOG.md](CHANGELOG.md) for historical changes and released versions.
+See [CHANGELOG.md](../CHANGELOG.md) for historical changes and released versions.
 
 ## Contribution Constraints
 

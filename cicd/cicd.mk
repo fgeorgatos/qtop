@@ -95,9 +95,15 @@ cd-release-audit:: ## Report CHANGELOG headings, tags and tagged versions that d
 
 # Run it in a terminal, after the release PR merges: GPG asks for the passphrase there.
 RELEASE_REPO ?= https://github.com/$(CICD_REPO).git
+RELEASE_ENV = CHECK="$(CHECK)" COMMIT="$(COMMIT)" REPO="$(CICD_REPO)" RELEASE_REPO="$(RELEASE_REPO)" PACKAGE="$(CICD_PACKAGE)" DIST="$(CICD_DIST)"
 cd-release-sign:: ## Sign v<version> on CICD_REPO's develop, as a new local tag (CHECK=1 only shows it, COMMIT=<sha> picks another)
-	@CHECK="$(CHECK)" COMMIT="$(COMMIT)" RELEASE_REPO="$(RELEASE_REPO)" PACKAGE="$(CICD_PACKAGE)" DIST="$(CICD_DIST)" \
-		sh $(CICD_DIR)/cd/release_sign.sh
+	@$(RELEASE_ENV) sh $(CICD_DIR)/cd/release_sign.sh
+
+cd-release:: ## As cd-release-sign, but only once CI has passed there, and push the tag: that starts the release run
+	@PUSH=1 $(RELEASE_ENV) sh $(CICD_DIR)/cd/release_sign.sh
+
+cd-release-finish:: ## Publish the draft after asking, wait for PyPI, then move main to the release (TAG=<tag> picks another)
+	@TAG="$(TAG)" $(RELEASE_ENV) sh $(CICD_DIR)/cd/release_finish.sh
 
 # Read-only; RELEASE_NOTES_ARGS e.g. --pr 632 --theme "Query filters" (gh reads the PR titles).
 cd-release-notes:: ## Print the GitHub release notes of the latest CHANGELOG version

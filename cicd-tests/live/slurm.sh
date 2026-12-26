@@ -10,7 +10,7 @@ apt-get -qq update >/dev/null; apt-get -qq install -y slurm-wlm munge python3 >/
 USERS="biomed013 a_very_long_username_01 a_very_long_username_02"
 for u in $USERS; do useradd -m "$u"; done
 mkdir -p /run/munge /var/spool/slurmctld /var/spool/slurmd /var/log/slurm; chown munge: /run/munge
-[ -s /etc/munge/munge.key ] || { dd if=/dev/urandom of=/etc/munge/munge.key bs=1024 count=1 2>/dev/null; chown munge: /etc/munge/munge.key; chmod 400 /etc/munge/munge.key; }
+[[ -s /etc/munge/munge.key ]] || { dd if=/dev/urandom of=/etc/munge/munge.key bs=1024 count=1 2>/dev/null; chown munge: /etc/munge/munge.key; chmod 400 /etc/munge/munge.key; }
 su -s /bin/bash munge -c /usr/sbin/munged
 cat > /etc/slurm/slurm.conf <<CONF
 ClusterName=live

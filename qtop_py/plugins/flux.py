@@ -36,7 +36,7 @@ DEFAULT_QUEUE: "Final" = "default"
 MAX_RANKS: "Final" = HostlistParser.MAX_EXPANDED_NODES
 MAX_GPUS_PER_NODE: "Final" = 4096
 _RLIST_ITEM = re.compile(r"rank([0-9]+|\[[0-9,\-]+\])/(\S+)")
-_RLIST_CHILD = re.compile(r"([a-z]+)([0-9]+|\[[0-9,\-]+\])(?:,|$)")
+_RLIST_CHILD = re.compile(r"([a-z]+)([0-9]+|\[[0-9,\-]+\])")
 
 FLUX_EXTENSION: "Final" = ExtensionSpec("Flux", diagnostics=("flux_diagnostics", ("unowned_cores", "unplaced_cores")))
 
@@ -203,8 +203,9 @@ class FluxBatchSystem(GenericBatchSystem):
                 continue
             for item in items.split():
                 match = _RLIST_ITEM.fullmatch(item)
-                children = _RLIST_CHILD.findall(match.group(2)) if match else []
-                if not match or "".join(name + ids + "," for name, ids in children).rstrip(",") != match.group(2):
+                parts = [_RLIST_CHILD.fullmatch(part) for part in re.split(r",(?=[a-z])", match.group(2))] if match else []
+                children = [part.groups() for part in parts if part]
+                if not match or len(children) != len(parts):
                     raise SchedulerInputError("Invalid flux resource list entry %r" % item)
                 for rank in idset(match.group(1), ranks):
                     for name, ids in children:

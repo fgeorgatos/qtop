@@ -16,7 +16,7 @@
 #                           "Semgrep analyzer" exploration point. Local
 #                           baseline: 4 ERROR findings (3x use-defused-xml,
 #                           1x tainted subprocess args); see
-#                           docs/secure-coding-pyscg.md.
+#                           docs/OpenSSF/secure-coding-pyscg.md.
 # - Secret Detection ...... Free tier. Local gitleaks baseline: clean. Expect
 #                           one recurring false positive on a high-entropy
 #                           sample job ID in tools/validate_pbs_samples.py.

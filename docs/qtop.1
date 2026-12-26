@@ -1,6 +1,6 @@
 .\" Copyright (c) 2026 qtop contributors
 .\" SPDX-License-Identifier: MIT
-.TH QTOP 1 "2026-12-19" "qtop 0.9.20261219" "User Commands"
+.TH QTOP 1 "2026-12-20" "qtop 0.9.20261220" "User Commands"
 .nh
 .SH NAME
 qtop \- text-mode monitor of batch-cluster utilization and job status
@@ -57,7 +57,7 @@ scheduler generates a synthetic cluster and needs no scheduler commands.
 Scheduler to query:
 .BR demo ,
 .BR demo72 ,
-.BR demo_arrays ,
+.BR demo_slurm_arrays ,
 .BR flux ,
 .BR htcondor ,
 .BR kubernetes ,
@@ -75,6 +75,10 @@ prints them, with their commands) or
 .BR PATH ,
 in the configured
 .BR detection_order ).
+A hyphen also stands for the underscore of a name:
+.B slurm\-json
+selects
+.BR slurm_json .
 .BR flux ,
 .BR htcondor ,
 .B kubernetes
@@ -624,7 +628,7 @@ Show a synthetic cluster.
 .B qtop \-b demo72
 Show a simulated GB200 NVL72 rack: 18 trays of 4 GPUs, each GPU with its jobs.
 .TP
-.B qtop \-b demo_arrays \-Gw
+.B qtop \-b demo_slurm_arrays \-Gw
 Explain, in five scenes, the job array task that Slurm's squeue \-r leaves out.
 .TP
 .B qtop \-w 10

@@ -4,7 +4,7 @@
 ## SPDX-License-Identifier: MIT
 ##
 # Report-only OSPS Baseline audit (make ci-osps-audit, pinned Darnit) of the
-# default branch: input to the self-assessment in docs/openssf-readiness.md,
+# default branch: input to the self-assessment in docs/OpenSSF/openssf-readiness.md,
 # not a gate. It never remediates and only reads, with the workflow token.
 # GitHub-only: the controls inspect this repository's GitHub settings.
 

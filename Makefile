@@ -75,7 +75,8 @@ OSPS_DIR ?= artifacts/osps
 # Outside the checkout: Darnit's binary-artifact controls (OSPS-QA-05) scan every file in it, ignored ones too.
 OSPS_VENV ?= $(or $(RUNNER_TEMP),$(TMPDIR),/tmp)/qtop-osps-venv
 ZIZMOR_VENV ?= build/zizmor-venv
-OSPS_TOOLS ?= darnit-mcp==0.1.1 zizmor==1.32.0
+# Darnit's own parts too: 0.2.0 leaves 26 controls to an LLM instead of judging them.
+OSPS_TOOLS ?= darnit-mcp==0.1.1 darnit-core==0.1.1 darnit-baseline==0.1.1 darnit-gittuf==0.1.1 darnit-reproducibility==0.1.1 zizmor==1.32.0
 # agent-check: the pinned requirements-ci.txt tools on any OS with uv, cached, no venv and no uv.lock;
 # pyright[nodejs] bundles node (same pinned pyright), where nodeenv cannot download one.
 # check-commits runs the pinned ruff and pytest, whatever python3 has installed
@@ -308,7 +309,7 @@ ci-legacy-install-check:: ## Install the wheel built by a modern Python (make bu
 dev-install-check:: ## Build from an sdist and test a clean installation on this interpreter
 	$(PYTHON) tools/validate_installation.py
 
-cd-release-cast:: ## Record artifacts/release/qtop-<version>.cast: this checkout rendering a fixed Slurm sample, for asciinema play
+cd-release-cast:: ## Record artifacts/release/qtop-<version>.cast: this checkout playing the README demo, for asciinema play
 	$(PYTHON) tools/release_cast.py --output-dir artifacts/release
 
 cd-release-check:: ## Validate the exact prebuilt sdist/wheel pair without replacing dist files
@@ -414,7 +415,7 @@ dev-replay-soak:: ## Watch and replay over and over for REPLAY_SOAK_SECONDS=600;
 # One real watch session, started by the one command it shows; taller than a frame, so that nothing scrolls.
 dev-demo-gif:: ## Re-record the README's demo GIF: the job array demo in watch mode (needs asciinema 3 and agg)
 	@mkdir -p artifacts/demo && \
-	printf '%s\n' 'printf "$$ ./qtop -b demo_arrays -Gw\n"; sleep 1.5; (sleep 20; printf q) | ./qtop -b demo_arrays -Gw' > artifacts/demo/session.sh && \
+	printf '%s\n' 'printf "$$ ./qtop -b demo_slurm_arrays -Gw\n"; sleep 1.5; (sleep 20; printf q) | ./qtop -b demo_slurm_arrays -Gw' > artifacts/demo/session.sh && \
 	TERM=xterm-256color XDG_STATE_HOME=/tmp asciinema rec --headless --overwrite --quiet --window-size 166x56 --command "bash artifacts/demo/session.sh" artifacts/demo/qtop_demo.cast && \
 	agg --theme asciinema --bold-is-bright --font-size 12 --last-frame-duration 1 artifacts/demo/qtop_demo.cast qtop_py/contrib/qtop_demo.gif
 

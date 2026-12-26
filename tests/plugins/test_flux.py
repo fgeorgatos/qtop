@@ -178,6 +178,7 @@ def test_malformed_or_oversized_idsets_are_input_errors(text):
         ({"resource_json": {"version": 1, "execution": {"R_lite": [{"rank": 0}], "nodelist": ["n1"]}}}, "Invalid Flux R_lite entry"),
         ({"resource_json": {"version": 1, "execution": {"R_lite": [{"rank": "0", "children": {"core": "0,0"}}], "nodelist": ["n1"]}}}, "core IDs are repeated"),
         ({"rlist_file": "allocated rank0/core[0-1]junk\n"}, "Invalid flux resource list entry"),
+        ({"rlist_file": "allocated rank0/%s\n" % ("a" * 100000)}, "Invalid flux resource list entry"),  # in no time, not a minute
         ({"status_file": "sleeping node01\n"}, "Unsupported flux resource status line"),
         ({"queues_file": "batch yes no\n"}, "Unsupported flux queue list line"),
         ({"queues_file": "batch \u2714 \u2714\n"}, "Unsupported flux queue list line"),

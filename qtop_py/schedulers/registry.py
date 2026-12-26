@@ -6,7 +6,7 @@ import importlib
 import logging
 import pkgutil
 import shutil
-from typing import TYPE_CHECKING, Any, Dict, List, Mapping, Optional, Type
+from typing import TYPE_CHECKING, Any, Container, Dict, List, Mapping, Optional, Type
 
 from qtop_py import plugins
 from qtop_py.core_errors import InvalidScheduler, NoSchedulerFound, OperationalError, SchedulerNotSpecified
@@ -100,6 +100,12 @@ def auto_get_avail_batch_system(config: Dict[str, Any], backends: Mapping[str, A
     raise SchedulerNotSpecified
 
 
+def backend_name(text: str, known: Container[str]) -> str:
+    """Return the scheduler name meant by text, in any case; slurm-json means slurm_json unless a plugin bears that very name."""
+    name = text.lower()
+    return name if name in known else name.replace("-", "_")
+
+
 def decide_batch_system(
     cmdline_switch: Optional[str],
     env_var: Optional[str],
@@ -113,12 +119,12 @@ def decide_batch_system(
     With auto, guess it from the scheduler commands available on this system.
     """
     avail_systems = list(available_batch_systems.keys()) + ["auto"]
-    if cmdline_switch and cmdline_switch.lower() not in avail_systems:
+    if cmdline_switch and backend_name(cmdline_switch, avail_systems) not in avail_systems:
         raise InvalidScheduler(cmdline_switch, avail_systems)
     for scheduler in (cmdline_switch, env_var, config_file_batch_option):
         if scheduler is None:
             continue
-        scheduler = scheduler.lower()
+        scheduler = backend_name(scheduler, schedulers)
 
         if scheduler == "auto":
             scheduler = auto_get_avail_batch_system(config, available_batch_systems)

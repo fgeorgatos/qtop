@@ -89,7 +89,7 @@ suite twice because `test` and `coverage` are distinct targets.
 On PRs targeting `main`/`develop` and pushes to `main`, `develop` or
 `releases/**`, GitHub's build.yml runs the `pre-pr` gates other than pytest in its
 Python 3.12.3 lane, and the separate coverage workflow runs the full suite once,
-under coverage, on Python 3.15.2 (also on pushes to `main`/`develop`, or by manual
+under coverage, on Python 3.15.3 (also on pushes to `main`/`develop`, or by manual
 dispatch). GitLab's primary job runs the suite once on 3.12.3. Optional Atheris is not installed on 3.15. Historical 0.9.20261113 measurements were 1,491 cases
 with one skipped module on 3.15 and 1,468 cases with two skipped optional
 modules on 3.10. Those historical counts are not current-revision results.

@@ -172,9 +172,10 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     parser.add_argument("-o", "--output", help="write the textfile atomically to this path instead of stdout")
     args = parser.parse_args(argv)
     from qtop_py.core_cluster_state import validate_cluster_state
-    from qtop_py.schedulers.registry import discover_qtop_batch_systems
+    from qtop_py.schedulers.registry import backend_name, discover_qtop_batch_systems
 
     backends = discover_qtop_batch_systems()
+    args.scheduler = args.scheduler and backend_name(args.scheduler, backends)
     if args.scheduler is not None and args.scheduler not in backends:
         parser.error("unknown scheduler %r; choose from %s" % (args.scheduler, ", ".join(sorted(backends))))
     with open(args.export, encoding="utf-8") as stream:

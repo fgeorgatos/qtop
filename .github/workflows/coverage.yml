@@ -44,7 +44,7 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           # 3.14+ measures branches with sys.monitoring, much cheaper than the ctrace tracer.
-          python-version: '3.15.2'
+          python-version: '3.15.3'
           cache: pip  # zizmor: ignore[cache-poisoning] coverage and test reports only, never a release artifact
           cache-dependency-path: requirements-ci.txt
       - run: make ci-deps PYTHON=python

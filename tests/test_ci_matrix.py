@@ -229,7 +229,7 @@ def test_release_attests_the_published_distributions_and_their_sbom():
     assert jobs["release-assets"]["permissions"] == {"contents": "write"}
     # The release recording is made in verify, where project code runs read-only; release-assets only attaches it.
     assert not any("make " in step.get("run", "") for step in jobs["release-assets"]["steps"])
-    assert jobs["release-assets"]["needs"] == "attest"
+    assert jobs["release-assets"]["needs"] == ["attest", "notes"]
     # A published release is immutable: its files join the draft, and publishing uploads those very files, once verified.
     assert workflow[True] == {"push": {"tags": ["v*"]}} and "--draft" in jobs["release-assets"]["steps"][-1]["run"]
     signed = next(step["run"] for step in published["signed-files"]["steps"] if "run" in step)
@@ -276,6 +276,14 @@ def test_release_signs_and_publishes_only_after_the_core_matrix_passes_on_its_ta
     only_upstream = {jobs[name].pop("if") for name in ("core-matrix", "soak")}
     assert only_upstream == {"github.repository == 'qtop/qtop'"}
     assert not any("if" in job or "continue-on-error" in job for job in list(jobs.values()) + others)
+
+
+def test_no_job_that_can_edit_a_release_runs_project_code():
+    jobs = yaml.safe_load((ROOT / ".github/workflows/release-draft.yml").read_text())["jobs"]
+    writers = [job for job in jobs.values() if job["permissions"].get("contents") == "write"]
+    assert writers == [jobs["release-assets"]] and set(writers[0]["needs"]) == {"attest", "notes"}
+    assert not any("checkout" in step.get("uses", "") or "make " in step.get("run", "") for step in writers[0]["steps"])
+    assert jobs["notes"]["permissions"] == {"contents": "read", "pull-requests": "read"}
 
 
 def test_nothing_in_cicd_names_the_project():
