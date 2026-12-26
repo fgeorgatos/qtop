@@ -308,7 +308,7 @@ ci-legacy-install-check:: ## Install the wheel built by a modern Python (make bu
 dev-install-check:: ## Build from an sdist and test a clean installation on this interpreter
 	$(PYTHON) tools/validate_installation.py
 
-cd-release-cast:: ## Record artifacts/release/qtop-<version>.cast: this checkout rendering a fixed Slurm sample, for asciinema play
+cd-release-cast:: ## Record artifacts/release/qtop-<version>.cast: this checkout playing the README demo, for asciinema play
 	$(PYTHON) tools/release_cast.py --output-dir artifacts/release
 
 cd-release-check:: ## Validate the exact prebuilt sdist/wheel pair without replacing dist files

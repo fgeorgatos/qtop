@@ -5,6 +5,7 @@ Notable changes by version, newest first. See the
 
 ## 0.9.20261220
 
+- CI: the release recording plays the session of the README's animation, scene by scene
 - Release: the release workflow writes the draft's title and notes, which a rerun leaves alone
 - Release: `make cd-release` tags after CI, `make cd-release-finish` publishes and moves `main`
 - Release: update version metadata to 0.9.20261220

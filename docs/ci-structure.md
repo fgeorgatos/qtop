@@ -535,9 +535,9 @@ qtop-release-evidence artifact, and the release attaches it as
 `qtop-release-evidence.json`. GitLab retains it with the build artifacts.
 
 The same `verify` job runs `make cd-release-cast`, and the release also attaches
-`qtop-<version>.cast`: an asciinema recording of that release rendering the committed Slurm
-`nvl72` sample at a fixed terminal size. Play it with `asciinema play` in a window of at least 166x66; as the input never
-changes, a diff of two releases' recordings shows what changed in qtop's output. It is not
+`qtop-<version>.cast`: an asciinema recording of that release playing the session of the README's
+animation, `qtop -b demo_arrays -Gw`. Play it with `asciinema play` in a window of at least 166x56; as the scenes never
+change and the clock is stopped, a diff of two releases' recordings shows what changed in qtop's output. It is not
 signed or inventoried, and like the expected-states exports it can be collected in the
 `qtop-artifacts` repository later.
 
