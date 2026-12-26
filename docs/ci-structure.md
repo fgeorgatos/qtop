@@ -486,7 +486,7 @@ inherited by instrumented subprocesses and contaminate their stderr. GitHub
 and GitLab therefore use the same branch-capable default, keeping exact-output
 assertions intact. Explicit local core overrides remain available.
 
-GitHub's `CI: coverage` job is the exception: it runs on CPython 3.15.2, GitHub's
+GitHub's `CI: coverage` job is the exception: it runs on CPython 3.15.3, GitHub's
 only Python 3.15 suite run on pull requests, where the sysmon core measures branches, with
 `COVERAGE_CORE=sysmon`. That cuts the
 instrumented suite by about a quarter. The gate covers `qtop_py/` only, so the

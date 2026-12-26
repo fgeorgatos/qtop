@@ -5,6 +5,7 @@ Notable changes by version, newest first. See the
 
 ## 0.9.20261220
 
+- CI: the coverage job runs on Python 3.15.3
 - CI: the weekly OSPS audit pins every part of Darnit; the newer ones leave 26 controls unjudged
 - CI: the release recording plays the session of the README's animation, scene by scene
 - Docs: the OpenSSF documents and the threat model live in docs/OpenSSF; the old paths link to them
